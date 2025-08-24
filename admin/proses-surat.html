@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- icon link -->
+    <link
+      rel="shortcut icon"
+      href="../assets/icons/favicon.ico"
+      type="image/x-icon"
+    />
+    <title>Proses Surat - Admin SIPEL</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-2 col-md-3 sidebar p-0">
+          <!-- Brand -->
+          <div class="p-3">
+            <div class="sidebar-brand">
+              <img
+                src="../assets/img/logo.png"
+                alt="Logo SIPEL Camat"
+                class="brand-logo"
+              />
+              <div class="brand-text">
+                <div class="brand-title">SIPEL Camat</div>
+                <span>Ujung Bulu</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- list sidebar -->
+          <nav class="nav flex-column">
+            <a class="nav-link" href="dashboard.html"
+              ><i class="fas fa-home me-2"></i>Dashboard</a
+            >
+            <a class="nav-link" href="verifikasi-user.html"
+              ><i class="fas fa-user-check me-2"></i>Verifikasi User</a
+            >
+            <a class="nav-link" href="data-masyarakat.html"
+              ><i class="fas fa-users me-2"></i>Data Masyarakat</a
+            >
+            <a class="nav-link" href="manajemen-user.html"
+              ><i class="fas fa-user-gear me-2"></i>Manajemen User</a
+            >
+            <a class="nav-link active" href="proses-surat.html"
+              ><i class="fas fa-file-alt me-2"></i>Proses Surat</a
+            >
+            <a class="nav-link" href="laporan.html"
+              ><i class="fas fa-chart-line me-2"></i>Laporan</a
+            >
+            <a class="nav-link" href="pesan.html"
+              ><i class="fas fa-envelope me-2"></i>Pesan</a
+            >
+            <hr class="my-3 opacity-50" />
+            <a class="nav-link" href="../login.html"
+              ><i class="fas fa-sign-out-alt me-2"></i>Keluar</a
+            >
+          </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-10 col-md-9">
+          <!-- Top Navbar -->
+          <div class="top-navbar">
+            <div class="navbar-brand d-flex align-items-center">
+              <img
+                src="../assets/img/logo.png"
+                alt="Logo SIPEL Camat"
+                class="navbar-logo-sm me-2"
+              />
+              Dashboard Administrator
+            </div>
+            <div class="profile-dropdown">
+              <button
+                class="profile-dropdown-toggle"
+                onclick="toggleProfileDropdown()"
+              >
+                <img src="../assets/img/profil.jpg" alt="Profile" />
+                <div class="profile-info">
+                  <span class="profile-name">Muh Izhat</span>
+                  <span class="profile-role">Administrator</span>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="profile-dropdown-menu">
+                <a href="profil.html" class="profile-dropdown-item">
+                  <i class="fas fa-user"></i>
+                  <span>Profil Saya</span>
+                </a>
+                <div class="profile-dropdown-divider"></div>
+                <a href="../login.html" class="profile-dropdown-item">
+                  <i class="fas fa-sign-out-alt"></i>
+                  <span>Keluar</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4">
+            <!-- Header -->
+            <div class="mb-4">
+              <h2 class="fw-bold">Proses Surat</h2>
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item">
+                    <a href="dashboard.html">Dashboard</a>
+                  </li>
+                  <li class="breadcrumb-item active">Proses Surat</li>
+                </ol>
+              </nav>
+            </div>
+
+            <!-- Status Overview (improved) -->
+            <div class="row g-3 g-lg-4 mb-4">
+              <div class="col-6 col-lg-3">
+                <div
+                  class="card border-0 shadow-sm h-100 position-relative"
+                  style="border-left: 4px solid var(--bs-warning)"
+                >
+                  <div class="card-body d-flex align-items-center gap-3">
+                    <div
+                      class="rounded-circle bg-warning-subtle text-warning d-flex align-items-center justify-content-center"
+                      style="width: 48px; height: 48px"
+                    >
+                      <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                      <div class="text-muted small">Antrian</div>
+                      <div class="fw-bold text-warning fs-3 m-0">15</div>
+                    </div>
+                    <i class="fas fa-chevron-right ms-auto text-muted"></i>
+                  </div>
+                  <a
+                    href="#antrian"
+                    class="stretched-link"
+                    data-bs-toggle="tab"
+                    role="tab"
+                    aria-controls="antrian"
+                    aria-selected="false"
+                  ></a>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div
+                  class="card border-0 shadow-sm h-100 position-relative"
+                  style="border-left: 4px solid var(--bs-primary)"
+                >
+                  <div class="card-body d-flex align-items-center gap-3">
+                    <div
+                      class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center"
+                      style="width: 48px; height: 48px"
+                    >
+                      <i class="fas fa-spinner"></i>
+                    </div>
+                    <div>
+                      <div class="text-muted small">Diproses</div>
+                      <div class="fw-bold text-primary fs-3 m-0">8</div>
+                    </div>
+                    <i class="fas fa-chevron-right ms-auto text-muted"></i>
+                  </div>
+                  <a
+                    href="#proses"
+                    class="stretched-link"
+                    data-bs-toggle="tab"
+                    role="tab"
+                    aria-controls="proses"
+                    aria-selected="false"
+                  ></a>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div
+                  class="card border-0 shadow-sm h-100 position-relative"
+                  style="border-left: 4px solid var(--bs-success)"
+                >
+                  <div class="card-body d-flex align-items-center gap-3">
+                    <div
+                      class="rounded-circle bg-success-subtle text-success d-flex align-items-center justify-content-center"
+                      style="width: 48px; height: 48px"
+                    >
+                      <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                      <div class="text-muted small">Selesai</div>
+                      <div class="fw-bold text-success fs-3 m-0">42</div>
+                    </div>
+                    <i class="fas fa-chevron-right ms-auto text-muted"></i>
+                  </div>
+                  <a
+                    href="#selesai"
+                    class="stretched-link"
+                    data-bs-toggle="tab"
+                    role="tab"
+                    aria-controls="selesai"
+                    aria-selected="false"
+                  ></a>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div
+                  class="card border-0 shadow-sm h-100 position-relative"
+                  style="border-left: 4px solid var(--bs-danger)"
+                >
+                  <div class="card-body d-flex align-items-center gap-3">
+                    <div
+                      class="rounded-circle bg-danger-subtle text-danger d-flex align-items-center justify-content-center"
+                      style="width: 48px; height: 48px"
+                    >
+                      <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div>
+                      <div class="text-muted small">Ditolak</div>
+                      <div class="fw-bold text-danger fs-3 m-0">3</div>
+                    </div>
+                    <i class="fas fa-chevron-right ms-auto text-muted"></i>
+                  </div>
+                  <a
+                    href="#ditolak"
+                    class="stretched-link"
+                    data-bs-toggle="tab"
+                    role="tab"
+                    aria-controls="ditolak"
+                    aria-selected="false"
+                  ></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter + Tools -->
+            <div
+              class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4"
+            >
+              <ul
+                class="nav nav-pills overflow-auto flex-nowrap"
+                id="statusTab"
+                role="tablist"
+                style="--bs-nav-pills-border-radius: 0.5rem"
+              >
+                <li class="nav-item me-2" role="presentation">
+                  <button
+                    class="nav-link active d-flex align-items-center gap-2 px-3 py-2"
+                    id="antrian-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#antrian"
+                    type="button"
+                    role="tab"
+                    aria-controls="antrian"
+                    aria-selected="true"
+                  >
+                    <i class="fas fa-clock text-warning"></i>
+                    <span>Antrian</span>
+                    <span
+                      class="badge rounded-pill bg-warning-subtle text-warning border border-warning-subtle"
+                      >15</span
+                    >
+                  </button>
+                </li>
+                <li class="nav-item me-2" role="presentation">
+                  <button
+                    class="nav-link d-flex align-items-center gap-2 px-3 py-2"
+                    id="proses-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#proses"
+                    type="button"
+                    role="tab"
+                    aria-controls="proses"
+                    aria-selected="false"
+                  >
+                    <i class="fas fa-spinner text-primary"></i>
+                    <span>Diproses</span>
+                    <span
+                      class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle"
+                      >8</span
+                    >
+                  </button>
+                </li>
+                <li class="nav-item me-2" role="presentation">
+                  <button
+                    class="nav-link d-flex align-items-center gap-2 px-3 py-2"
+                    id="selesai-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#selesai"
+                    type="button"
+                    role="tab"
+                    aria-controls="selesai"
+                    aria-selected="false"
+                  >
+                    <i class="fas fa-check-circle text-success"></i>
+                    <span>Selesai</span>
+                    <span
+                      class="badge rounded-pill bg-success-subtle text-success border border-success-subtle"
+                      >42</span
+                    >
+                  </button>
+                </li>
+                <li class="nav-item me-2" role="presentation">
+                  <button
+                    class="nav-link d-flex align-items-center gap-2 px-3 py-2"
+                    id="ditolak-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#ditolak"
+                    type="button"
+                    role="tab"
+                    aria-controls="ditolak"
+                    aria-selected="false"
+                  >
+                    <i class="fas fa-times-circle text-danger"></i>
+                    <span>Ditolak</span>
+                    <span
+                      class="badge rounded-pill bg-danger-subtle text-danger border border-danger-subtle"
+                      >3</span
+                    >
+                  </button>
+                </li>
+              </ul>
+
+              <div class="d-flex align-items-center gap-2 ms-auto">
+                <div
+                  class="input-group input-group-sm"
+                  style="min-width: 260px"
+                >
+                  <span class="input-group-text bg-light">
+                    <i class="fas fa-search"></i>
+                  </span>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Cari no. surat/pemohon"
+                  />
+                </div>
+                <div class="dropdown">
+                  <button
+                    class="btn btn-sm btn-outline-secondary dropdown-toggle"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                  >
+                    Urutkan
+                  </button>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="#">Terbaru</a></li>
+                    <li><a class="dropdown-item" href="#">Terlama</a></li>
+                    <li><a class="dropdown-item" href="#">Prioritas</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="statusTabContent">
+              <!-- Antrian Tab -->
+              <div
+                class="tab-pane fade show active"
+                id="antrian"
+                role="tabpanel"
+              >
+                <div class="card border-0 shadow-sm">
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table table-hover">
+                        <thead class="table-light">
+                          <tr>
+                            <th>No. Surat</th>
+                            <th>Pemohon</th>
+                            <th>Jenis Surat</th>
+                            <th>Tanggal Pengajuan</th>
+                            <th>Aksi</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td><strong>SRT-001-2024</strong></td>
+                            <td>Ahmad Rizki</td>
+                            <td>Surat Keterangan Domisili</td>
+                            <td>05 Feb 2024</td>
+                            <td>
+                              <button class="btn btn-sm btn-primary me-1">
+                                <i class="fas fa-play me-1"></i>Proses
+                              </button>
+                              <button
+                                class="btn btn-sm btn-outline-info me-1"
+                                data-bs-toggle="modal"
+                                data-bs-target="#detailModal"
+                              >
+                                <i class="fas fa-eye"></i>
+                              </button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td><strong>SRT-002-2024</strong></td>
+                            <td>Sari Indah</td>
+                            <td>Surat Pengantar SKCK</td>
+                            <td>05 Feb 2024</td>
+                            <td>
+                              <button class="btn btn-sm btn-primary me-1">
+                                <i class="fas fa-play me-1"></i>Proses
+                              </button>
+                              <button class="btn btn-sm btn-outline-info me-1">
+                                <i class="fas fa-eye"></i>
+                              </button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Diproses Tab -->
+              <div class="tab-pane fade" id="proses" role="tabpanel">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table table-hover">
+                        <thead class="table-light">
+                          <tr>
+                            <th>No. Surat</th>
+                            <th>Pemohon</th>
+                            <th>Jenis Surat</th>
+                            <th>Progress</th>
+                            <th>Estimasi Selesai</th>
+                            <th>Aksi</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td><strong>SRT-003-2024</strong></td>
+                            <td>Budi Santoso</td>
+                            <td>Surat Keterangan Usaha</td>
+                            <td>
+                              <div class="progress" style="height: 20px">
+                                <div
+                                  class="progress-bar"
+                                  role="progressbar"
+                                  style="width: 75%"
+                                >
+                                  75%
+                                </div>
+                              </div>
+                            </td>
+                            <td>08 Feb 2024</td>
+                            <td>
+                              <button class="btn btn-sm btn-success me-1">
+                                <i class="fas fa-check me-1"></i>Selesai
+                              </button>
+                              <button class="btn btn-sm btn-outline-info me-1">
+                                <i class="fas fa-eye"></i>
+                              </button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Selesai Tab -->
+              <div class="tab-pane fade" id="selesai" role="tabpanel">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table table-hover">
+                        <thead class="table-light">
+                          <tr>
+                            <th>No. Surat</th>
+                            <th>Pemohon</th>
+                            <th>Jenis Surat</th>
+                            <th>Tanggal Selesai</th>
+                            <th>Waktu Proses</th>
+                            <th>Aksi</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td><strong>SRT-004-2024</strong></td>
+                            <td>Rina Maharani</td>
+                            <td>Surat Keterangan Domisili</td>
+                            <td>04 Feb 2024</td>
+                            <td>2 hari</td>
+                            <td>
+                              <button
+                                class="btn btn-sm btn-outline-primary me-1"
+                              >
+                                <i class="fas fa-download me-1"></i>Download
+                              </button>
+                              <button class="btn btn-sm btn-outline-info me-1">
+                                <i class="fas fa-eye"></i>
+                              </button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ditolak Tab -->
+              <div class="tab-pane fade" id="ditolak" role="tabpanel">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table table-hover">
+                        <thead class="table-light">
+                          <tr>
+                            <th>No. Surat</th>
+                            <th>Pemohon</th>
+                            <th>Jenis Surat</th>
+                            <th>Tanggal Ditolak</th>
+                            <th>Alasan</th>
+                            <th>Aksi</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td><strong>SRT-005-2024</strong></td>
+                            <td>Doni Pratama</td>
+                            <td>Surat Pengantar SKCK</td>
+                            <td>03 Feb 2024</td>
+                            <td>Dokumen tidak lengkap</td>
+                            <td>
+                              <button class="btn btn-sm btn-outline-info me-1">
+                                <i class="fas fa-eye"></i>
+                              </button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal fade" id="detailModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Detail Permohonan Surat</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <strong>No. Surat:</strong> SRT-001-2024
+              </div>
+              <div class="col-md-6">
+                <strong>Jenis Surat:</strong> Surat Keterangan Domisili
+              </div>
+              <div class="col-md-6"><strong>Pemohon:</strong> Ahmad Rizki</div>
+              <div class="col-md-6"><strong>NIK:</strong> 3201234567890123</div>
+              <div class="col-12">
+                <strong>Keperluan:</strong> Untuk pendaftaran sekolah anak
+              </div>
+              <div class="col-12">
+                <strong>Timeline Proses:</strong>
+                <div class="mt-2">
+                  <div class="timeline-item completed">
+                    <strong>Pengajuan Diterima</strong>
+                    <small class="text-muted d-block">05 Feb 2024, 09:00</small>
+                  </div>
+                  <div class="timeline-item current">
+                    <strong>Menunggu Verifikasi</strong>
+                    <small class="text-muted d-block">05 Feb 2024, 09:15</small>
+                  </div>
+                  <div class="timeline-item">
+                    <strong>Proses Pembuatan</strong>
+                  </div>
+                  <div class="timeline-item">
+                    <strong>Tanda Tangan</strong>
+                  </div>
+                  <div class="timeline-item">
+                    <strong>Selesai</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Tutup
+            </button>
+            <button type="button" class="btn btn-success">Proses Surat</button>
+            <button type="button" class="btn btn-danger">Tolak</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function toggleProfileDropdown() {
+        const dropdown = document.querySelector(".profile-dropdown");
+        dropdown.classList.toggle("show");
+      }
+
+      // Close dropdown when clicking outside
+      document.addEventListener("click", function (event) {
+        const dropdown = document.querySelector(".profile-dropdown");
+        const toggle = document.querySelector(".profile-dropdown-toggle");
+
+        if (!dropdown.contains(event.target)) {
+          dropdown.classList.remove("show");
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- icon link -->
+    <link
+      rel="shortcut icon"
+      href="../assets/icons/favicon.ico"
+      type="image/x-icon"
+    />
+    <title>Pesan dari Admin - SIPEL</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-2 col-md-3 sidebar p-0">
+          <!-- Brand -->
+          <div class="p-3">
+            <div class="sidebar-brand">
+              <img
+                src="../assets/img/logo.png"
+                alt="Logo SIPEL Camat"
+                class="brand-logo"
+              />
+              <div class="brand-text">
+                <div class="brand-title">SIPEL Camat</div>
+                <span>Ujung Bulu</span>
+              </div>
+            </div>
+          </div>
+          <nav class="nav flex-column">
+            <a class="nav-link" href="dashboard.html"
+              ><i class="fas fa-home me-2"></i>Dashboard</a
+            >
+            <a class="nav-link" href="buat-permohonan.html"
+              ><i class="fas fa-plus me-2"></i>Buat Permohonan</a
+            >
+            <a class="nav-link" href="status-permohonan.html"
+              ><i class="fas fa-list me-2"></i>Status Permohonan</a
+            >
+            <a class="nav-link active" href="#"
+              ><i class="fas fa-envelope me-2"></i>Pesan
+              <span class="badge bg-danger ms-1">3</span></a
+            >
+            <hr class="my-3 opacity-50" />
+            <a class="nav-link" href="../login.html"
+              ><i class="fas fa-sign-out-alt me-2"></i>Keluar</a
+            >
+          </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-10 col-md-9">
+          <!-- Topbar -->
+          <div class="top-navbar">
+            <div class="navbar-brand d-flex align-items-center">
+              <img
+                src="../assets/img/logo.png"
+                alt="Logo SIPEL Camat"
+                class="navbar-logo-sm me-2"
+              />
+              Masyarakat
+            </div>
+            <div class="profile-dropdown">
+              <button
+                class="profile-dropdown-toggle"
+                onclick="toggleProfileDropdown()"
+              >
+                <img src="../assets/img/profil.jpg" alt="Profile" />
+                <div class="profile-info">
+                  <span class="profile-name">Muh. Izhat</span>
+                  <span class="profile-role">Masyarakat</span>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="profile-dropdown-menu">
+                <a href="profil.html" class="profile-dropdown-item">
+                  <i class="fas fa-user"></i>
+                  <span>Profil Saya</span>
+                </a>
+                <div class="profile-dropdown-divider"></div>
+                <a href="../login.html" class="profile-dropdown-item">
+                  <i class="fas fa-sign-out-alt"></i>
+                  <span>Keluar</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="p-4">
+            <!-- Header Baru -->
+            <div class="mb-4">
+              <h2 class="fw-bold d-flex align-items-center gap-2">
+                <i class="fab fa-whatsapp text-success"></i>
+                Kontak Admin / Petugas
+              </h2>
+              <p class="text-muted small mb-0">
+                Pilih kontak sesuai kebutuhan layanan Anda. Klik tombol WhatsApp
+                untuk mulai percakapan. Jam layanan Senin-Kamis 08:00-15:30,
+                Jumat 08:00-11:30.
+              </p>
+            </div>
+
+            <!-- Daftar Kontak WhatsApp -->
+            <div class="row g-4">
+              <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                  <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-center mb-3">
+                      <div
+                        class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3"
+                        style="width: 56px; height: 56px"
+                      >
+                        <i class="fas fa-user-check fa-lg"></i>
+                      </div>
+                      <div>
+                        <h6 class="mb-0">Admin Verifikasi</h6>
+                        <small class="text-muted">Dokumen & Validasi</small>
+                      </div>
+                    </div>
+                    <ul class="list-unstyled small mb-3 text-muted flex-grow-1">
+                      <li>
+                        <i class="fas fa-circle text-success me-2 small"></i
+                        >Online
+                      </li>
+                      <li><i class="fas fa-clock me-2"></i>08:00 - 15:30</li>
+                      <li>
+                        <i class="fas fa-envelope-open-text me-2"></i>Respon ±30
+                        mnt
+                      </li>
+                    </ul>
+                    <a
+                      target="_blank"
+                      href="https://wa.me/6281234567890?text=Halo%20Admin%20Verifikasi,%20Saya%20ingin%20menanyakan%20status%20verifikasi%20permohonan%20saya."
+                      class="btn btn-success btn-sm w-100"
+                    >
+                      <i class="fab fa-whatsapp me-1"></i>WhatsApp
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                  <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-center mb-3">
+                      <div
+                        class="rounded-circle bg-warning text-white d-flex align-items-center justify-content-center me-3"
+                        style="width: 56px; height: 56px"
+                      >
+                        <i class="fas fa-file-alt fa-lg"></i>
+                      </div>
+                      <div>
+                        <h6 class="mb-0">Pengelola Surat</h6>
+                        <small class="text-muted">Proses & Draft</small>
+                      </div>
+                    </div>
+                    <ul class="list-unstyled small mb-3 text-muted flex-grow-1">
+                      <li>
+                        <i class="fas fa-circle text-success me-2 small"></i
+                        >Online
+                      </li>
+                      <li><i class="fas fa-clock me-2"></i>08:00 - 15:30</li>
+                      <li>
+                        <i class="fas fa-spinner me-2"></i>Proses 2-3 hari
+                      </li>
+                    </ul>
+                    <a
+                      target="_blank"
+                      href="https://wa.me/6285234567890?text=Halo%20Pengelola%20Surat,%20Apakah%20surat%20saya%20sudah%20masuk%20tahap%20tanda%20tangan?"
+                      class="btn btn-success btn-sm w-100"
+                    >
+                      <i class="fab fa-whatsapp me-1"></i>WhatsApp
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                  <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-center mb-3">
+                      <div
+                        class="rounded-circle bg-danger text-white d-flex align-items-center justify-content-center me-3"
+                        style="width: 56px; height: 56px"
+                      >
+                        <i class="fas fa-user-tie fa-lg"></i>
+                      </div>
+                      <div>
+                        <h6 class="mb-0">Camat / TTD</h6>
+                        <small class="text-muted">Persetujuan Akhir</small>
+                      </div>
+                    </div>
+                    <ul class="list-unstyled small mb-3 text-muted flex-grow-1">
+                      <li>
+                        <i class="fas fa-circle text-secondary me-2 small"></i
+                        >Offline
+                      </li>
+                      <li><i class="fas fa-clock me-2"></i>08:00 - 15:30</li>
+                      <li>
+                        <i class="fas fa-pen-fancy me-2"></i>Tanda tangan akhir
+                      </li>
+                    </ul>
+                    <a
+                      target="_blank"
+                      href="https://wa.me/6282234567890?text=Halo%20Pak%20Camat,%20Mohon%20konfirmasi%20status%20tanda%20tangan%20surat%20saya."
+                      class="btn btn-success btn-sm w-100"
+                    >
+                      <i class="fab fa-whatsapp me-1"></i>WhatsApp
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Template Cepat -->
+            <div class="card border-0 shadow-sm mt-5">
+              <div class="card-header bg-light d-flex align-items-center gap-2">
+                <i class="fas fa-bolt text-warning"></i>
+                <strong>Template Pesan Cepat</strong>
+                <span class="ms-auto small text-muted"
+                  >Klik untuk salin & tempel di WhatsApp</span
+                >
+              </div>
+              <div class="card-body">
+                <div class="mb-3">
+                  <label class="form-label small text-muted mb-1"
+                    >Pilih Jenis Surat (opsional untuk memfilter)</label
+                  >
+                  <select
+                    id="filterTemplate"
+                    class="form-select form-select-sm w-auto"
+                  >
+                    <option value="all">Semua</option>
+                    <option value="rk">Rekomendasi Kegiatan</option>
+                    <option value="dn">Dispensasi Nikah</option>
+                  </select>
+                </div>
+                <div class="row g-3" id="templateContainer">
+                  <!-- GENERIK -->
+                  <div class="col-md-6 col-lg-3" data-cat="generic">
+                    <button
+                      class="btn btn-outline-secondary w-100 btn-template"
+                      data-text="Halo Admin, saya ingin menanyakan status permohonan dengan Nomor Tiket {NOMOR_TIKET}. Mohon informasinya."
+                    >
+                      Status Permohonan
+                    </button>
+                  </div>
+                  <div class="col-md-6 col-lg-3" data-cat="generic">
+                    <button
+                      class="btn btn-outline-secondary w-100 btn-template"
+                      data-text="Halo Admin Verifikasi, apakah ada dokumen yang kurang untuk permohonan saya (Nomor Tiket {NOMOR_TIKET})?"
+                    >
+                      Cek Dokumen
+                    </button>
+                  </div>
+                  <div class="col-md-6 col-lg-3" data-cat="generic">
+                    <button
+                      class="btn btn-outline-secondary w-100 btn-template"
+                      data-text="Halo, saya sudah mengunggah perbaikan dokumen untuk Nomor Tiket {NOMOR_TIKET}. Mohon dicek kembali."
+                    >
+                      Konfirmasi Perbaikan
+                    </button>
+                  </div>
+                  <div class="col-md-6 col-lg-3" data-cat="generic">
+                    <button
+                      class="btn btn-outline-secondary w-100 btn-template"
+                      data-text="Halo, mohon estimasi kapan surat dengan Nomor Tiket {NOMOR_TIKET} dapat selesai?"
+                    >
+                      Estimasi Selesai
+                    </button>
+                  </div>
+                  <!-- REKOMENDASI KEGIATAN -->
+                  <div class="col-md-6 col-lg-3" data-cat="rk">
+                    <button
+                      class="btn btn-outline-primary w-100 btn-template"
+                      data-text="Halo Pengelola, permohonan Rekomendasi Kegiatan (Nomor Tiket {NOMOR_TIKET}) saya ajukan untuk kegiatan pada tanggal (ISI TANGGAL). Apakah ada info tambahan?"
+                    >
+                      RK - Konfirmasi Jadwal
+                    </button>
+                  </div>
+                  <div class="col-md-6 col-lg-3" data-cat="rk">
+                    <button
+                      class="btn btn-outline-primary w-100 btn-template"
+                      data-text="Halo, apakah draft surat Rekomendasi Kegiatan dengan Nomor Tiket {NOMOR_TIKET} sudah masuk tahap tanda tangan?"
+                    >
+                      RK - Tahap TTD
+                    </button>
+                  </div>
+                  <!-- DISPENSASI NIKAH -->
+                  <div class="col-md-6 col-lg-3" data-cat="dn">
+                    <button
+                      class="btn btn-outline-success w-100 btn-template"
+                      data-text="Halo Admin, untuk permohonan Dispensasi Nikah (Nomor Tiket {NOMOR_TIKET}), apakah ada berkas tambahan yang perlu dilampirkan?"
+                    >
+                      DN - Berkas Tambahan
+                    </button>
+                  </div>
+                  <div class="col-md-6 col-lg-3" data-cat="dn">
+                    <button
+                      class="btn btn-outline-success w-100 btn-template"
+                      data-text="Halo, Dispensasi Nikah Nomor Tiket {NOMOR_TIKET}. Rencana akad pada tanggal (ISI TANGGAL). Apakah proses sudah mendekati selesai?"
+                    >
+                      DN - Konfirmasi Jadwal Akad
+                    </button>
+                  </div>
+                </div>
+                <div class="mt-3 small text-muted">
+                  Gunakan placeholder {NOMOR_TIKET} dan (ISI TANGGAL) sesuai
+                  data Anda.
+                  <span id="copyStatus" class="ms-2 text-success d-none"
+                    ><i class="fas fa-check me-1"></i>Tersalin</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="alert alert-info small mt-4 mb-0">
+              <i class="fas fa-info-circle me-1"></i> Nomor akan membuka
+              WhatsApp (aplikasi/web) di perangkat Anda.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Copy template text helper & filter templates
+      const templateButtons = () => document.querySelectorAll(".btn-template");
+      function wireCopy() {
+        templateButtons().forEach((btn) => {
+          if (!btn.dataset.wired) {
+            btn.addEventListener("click", () => {
+              navigator.clipboard.writeText(btn.dataset.text).then(() => {
+                const status = document.getElementById("copyStatus");
+                if (status) {
+                  status.classList.remove("d-none");
+                  setTimeout(() => status.classList.add("d-none"), 2000);
+                }
+              });
+            });
+            btn.dataset.wired = "1";
+          }
+        });
+      }
+      wireCopy();
+
+      const filterSelect = document.getElementById("filterTemplate");
+      if (filterSelect) {
+        filterSelect.addEventListener("change", () => {
+          const val = filterSelect.value;
+          document
+            .querySelectorAll("#templateContainer [data-cat]")
+            .forEach((item) => {
+              if (val === "all") {
+                item.classList.remove("d-none");
+              } else {
+                item.classList.toggle(
+                  "d-none",
+                  item.getAttribute("data-cat") !== val &&
+                    item.getAttribute("data-cat") !== "generic"
+                );
+              }
+            });
+        });
+      }
+    </script>
+
+    <!-- dropdown profil user logic -->
+    <script>
+      function toggleProfileDropdown() {
+        const dropdown = document.querySelector(".profile-dropdown");
+        dropdown.classList.toggle("show");
+      }
+
+      // Close dropdown when clicking outside
+      document.addEventListener("click", function (event) {
+        const dropdown = document.querySelector(".profile-dropdown");
+        const toggle = document.querySelector(".profile-dropdown-toggle");
+
+        if (!dropdown.contains(event.target)) {
+          dropdown.classList.remove("show");
+        }
+      });
+    </script>
+  </body>
+</html>

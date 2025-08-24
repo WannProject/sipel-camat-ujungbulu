@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- icon link -->
+    <link
+      rel="shortcut icon"
+      href="../assets/icons/favicon.ico"
+      type="image/x-icon"
+    />
+    <title>Buat Permohonan - SIPEL</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-2 col-md-3 sidebar p-0">
+          <!-- Brand -->
+          <div class="p-3">
+            <div class="sidebar-brand">
+              <img
+                src="../assets/img/logo.png"
+                alt="Logo SIPEL Camat"
+                class="brand-logo"
+              />
+              <div class="brand-text">
+                <div class="brand-title">SIPEL Camat</div>
+                <span>Ujung Bulu</span>
+              </div>
+            </div>
+          </div>
+          <nav class="nav flex-column">
+            <a class="nav-link" href="dashboard.html"
+              ><i class="fas fa-home me-2"></i>Dashboard</a
+            >
+            <a class="nav-link active" href="#"
+              ><i class="fas fa-plus me-2"></i>Buat Permohonan</a
+            >
+            <a class="nav-link" href="status-permohonan.html"
+              ><i class="fas fa-list me-2"></i>Status Permohonan</a
+            >
+            <a class="nav-link" href="pesan-admin.html"
+              ><i class="fas fa-envelope me-2"></i>Pesan</a
+            >
+            <hr class="my-3 opacity-50" />
+            <a class="nav-link" href="../login.html"
+              ><i class="fas fa-sign-out-alt me-2"></i>Keluar</a
+            >
+          </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-10 col-md-9">
+          <!-- Topbar -->
+          <div class="top-navbar">
+            <div class="navbar-brand d-flex align-items-center">
+              <img
+                src="../assets/img/logo.png"
+                alt="Logo SIPEL Camat"
+                class="navbar-logo-sm me-2"
+              />
+              Masyarakat
+            </div>
+            <div class="profile-dropdown">
+              <button
+                class="profile-dropdown-toggle"
+                onclick="toggleProfileDropdown()"
+              >
+                <img src="../assets/img/profil.jpg" alt="Profile" />
+                <div class="profile-info">
+                  <span class="profile-name">Muh. Izhat</span>
+                  <span class="profile-role">Masyarakat</span>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="profile-dropdown-menu">
+                <a href="profil.html" class="profile-dropdown-item">
+                  <i class="fas fa-user"></i>
+                  <span>Profil Saya</span>
+                </a>
+                <div class="profile-dropdown-divider"></div>
+                <a href="../login.html" class="profile-dropdown-item">
+                  <i class="fas fa-sign-out-alt"></i>
+                  <span>Keluar</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4">
+            <!-- Header -->
+            <div class="mb-4">
+              <h2 class="fw-bold">Buat Permohonan Baru</h2>
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item">
+                    <a href="dashboard.html">Dashboard</a>
+                  </li>
+                  <li class="breadcrumb-item active">Buat Permohonan</li>
+                </ol>
+              </nav>
+            </div>
+
+            <!-- Step Indicator -->
+            <div class="step-indicator">
+              <div class="step active" id="step1">1</div>
+              <div class="step" id="step2">2</div>
+              <div class="step" id="step3">3</div>
+            </div>
+
+            <!-- Step 1: Pilih Jenis Surat (Remake) -->
+            <div class="step-content" id="stepContent1">
+              <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-dark">
+                  <h5 class="mb-0">
+                    <i class="fas fa-file-alt me-2 text-success"></i>Pilih Jenis
+                    Surat
+                  </h5>
+                </div>
+                <div class="card-body">
+                  <p class="text-muted mb-4">
+                    Pilih jenis surat yang ingin Anda ajukan
+                  </p>
+                  <div class="row g-4">
+                    <div class="col-lg-6 col-md-6">
+                      <div
+                        class="card surat-card border-2"
+                        data-surat="rekomendasi-kegiatan"
+                      >
+                        <div class="card-body text-center p-4">
+                          <i
+                            class="fas fa-thumbs-up text-success fa-3x mb-3"
+                          ></i>
+                          <h5>Surat Permohonan Rekomendasi Kegiatan</h5>
+                          <p class="text-muted small">
+                            Untuk permohonan rekomendasi kegiatan
+                            masyarakat/organisasi
+                          </p>
+                          <span class="badge bg-success">Gratis</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6">
+                      <div
+                        class="card surat-card border-2"
+                        data-surat="dispensasi-nikah"
+                      >
+                        <div class="card-body text-center p-4">
+                          <i class="fas fa-heart text-danger fa-3x mb-3"></i>
+                          <h5>Surat Dispensasi Nikah</h5>
+                          <p class="text-muted small">
+                            Untuk permohonan dispensasi pernikahan
+                          </p>
+                          <span class="badge bg-success">Gratis</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Form Data -->
+            <div class="step-content d-none" id="stepContent2">
+              <div class="card border-0 shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                  <h5 class="mb-0">
+                    <i class="fas fa-form me-2"></i>Isi Data Permohonan
+                  </h5>
+                </div>
+                <div class="card-body">
+                  <form id="permohonanForm">
+                    <div class="row g-3 mb-3">
+                      <div class="col-md-6">
+                        <label class="form-label">Nama Lengkap *</label>
+                        <input type="text" class="form-control" required />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label">NIK *</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          maxlength="16"
+                          required
+                        />
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Alamat Lengkap *</label>
+                      <textarea
+                        class="form-control"
+                        rows="3"
+                        required
+                      ></textarea>
+                    </div>
+                    <div class="row g-3 mb-3">
+                      <div class="col-md-4">
+                        <label class="form-label">Tempat Lahir *</label>
+                        <input type="text" class="form-control" required />
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label">Tanggal Lahir *</label>
+                        <input type="date" class="form-control" required />
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label">Jenis Kelamin *</label>
+                        <select class="form-select" required>
+                          <option value="">Pilih</option>
+                          <option value="L">Laki-laki</option>
+                          <option value="P">Perempuan</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                      <div class="col-md-6">
+                        <label class="form-label">Pekerjaan *</label>
+                        <input type="text" class="form-control" required />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label">Nomor Telepon *</label>
+                        <input type="tel" class="form-control" required />
+                      </div>
+                    </div>
+                    <div class="mb-3" id="keperluan-section">
+                      <label class="form-label">Keperluan *</label>
+                      <textarea
+                        class="form-control"
+                        rows="2"
+                        placeholder="Jelaskan untuk keperluan apa surat ini dibutuhkan"
+                        required
+                      ></textarea>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Upload Dokumen -->
+            <div class="step-content d-none" id="stepContent3">
+              <div class="card border-0 shadow-sm">
+                <div class="card-header bg-success text-white">
+                  <h5 class="mb-0">
+                    <i class="fas fa-upload me-2"></i>Upload Dokumen Pendukung
+                  </h5>
+                </div>
+                <div class="card-body">
+                  <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Upload dokumen pendukung sesuai jenis surat yang dipilih.
+                    Format yang diterima: JPG, PNG, PDF (maksimal 2MB per file)
+                  </div>
+
+                  <div class="mb-3" id="additional-docs">
+                    <!-- Persyaratan akan muncul di sini sesuai jenis surat -->
+                  </div>
+
+                  <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Perhatian:</strong> Pastikan dokumen yang diupload
+                    jelas dan dapat dibaca. Dokumen yang tidak jelas akan
+                    menyebabkan permohonan ditolak.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="d-flex justify-content-between mt-4">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="prevBtn"
+                onclick="previousStep()"
+                disabled
+              >
+                <i class="fas fa-arrow-left me-2"></i>Sebelumnya
+              </button>
+              <button
+                type="button"
+                class="btn btn-primary"
+                id="nextBtn"
+                onclick="nextStep()"
+                disabled
+              >
+                Selanjutnya <i class="fas fa-arrow-right ms-2"></i>
+              </button>
+              <button
+                type="button"
+                class="btn btn-success d-none"
+                id="submitBtn"
+                onclick="submitPermohonan()"
+              >
+                <i class="fas fa-paper-plane me-2"></i>Ajukan Permohonan
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      let currentStep = 1;
+      let selectedSurat = null;
+
+      // Handle surat selection
+      document.querySelectorAll(".surat-card").forEach((card) => {
+        card.addEventListener("click", function () {
+          document
+            .querySelectorAll(".surat-card")
+            .forEach((c) => c.classList.remove("selected"));
+          this.classList.add("selected");
+          selectedSurat = this.dataset.surat;
+          document.getElementById("nextBtn").disabled = false;
+        });
+      });
+
+      function nextStep() {
+        if (currentStep < 3) {
+          document
+            .getElementById(`stepContent${currentStep}`)
+            .classList.add("d-none");
+          currentStep++;
+          document
+            .getElementById(`stepContent${currentStep}`)
+            .classList.remove("d-none");
+          updateStepIndicator();
+          updateButtons();
+        }
+      }
+
+      function previousStep() {
+        if (currentStep > 1) {
+          document
+            .getElementById(`stepContent${currentStep}`)
+            .classList.add("d-none");
+          currentStep--;
+          document
+            .getElementById(`stepContent${currentStep}`)
+            .classList.remove("d-none");
+          updateStepIndicator();
+          updateButtons();
+        }
+      }
+
+      function updateStepIndicator() {
+        for (let i = 1; i <= 3; i++) {
+          const step = document.getElementById(`step${i}`);
+          step.classList.remove("active", "completed");
+          if (i < currentStep) {
+            step.classList.add("completed");
+          } else if (i === currentStep) {
+            step.classList.add("active");
+          }
+        }
+      }
+
+      function updateButtons() {
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const submitBtn = document.getElementById("submitBtn");
+
+        prevBtn.disabled = currentStep === 1;
+
+        if (currentStep === 3) {
+          nextBtn.classList.add("d-none");
+          submitBtn.classList.remove("d-none");
+        } else {
+          nextBtn.classList.remove("d-none");
+          submitBtn.classList.add("d-none");
+          nextBtn.disabled = false;
+        }
+      }
+
+      function submitPermohonan() {
+        // Show loading
+        const submitBtn = document.getElementById("submitBtn");
+        submitBtn.innerHTML =
+          '<i class="fas fa-spinner fa-spin me-2"></i>Mengirim...';
+        submitBtn.disabled = true;
+
+        // Simulate submission
+        setTimeout(() => {
+          alert(
+            "Permohonan berhasil diajukan! Nomor tiket: SIPEL-" +
+              Math.random().toString(36).substr(2, 9).toUpperCase()
+          );
+          window.location.href = "status-permohonan.html";
+        }, 2000);
+      }
+
+      // Add additional document fields based on surat type (hanya 2 jenis, sesuai persyaratan user)
+      document.querySelectorAll(".surat-card").forEach((card) => {
+        card.addEventListener("click", function () {
+          const additionalDocs = document.getElementById("additional-docs");
+          const suratType = this.dataset.surat;
+          additionalDocs.innerHTML = "";
+          if (suratType === "rekomendasi-kegiatan") {
+            additionalDocs.innerHTML = `
+              <div class="mb-3">
+                <label class="form-label">Surat Pengantar dari Kelurahan <span class="text-danger">*</span></label>
+                <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Fotokopi KTP Penanggung Jawab <span class="text-danger">*</span></label>
+                <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Bukti Lunas PBB Terbaru <span class="text-danger">*</span></label>
+                <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Proposal Kegiatan (Opsional)</label>
+                <input type="file" class="form-control" accept=".pdf">
+              </div>
+            `;
+          } else if (suratType === "dispensasi-nikah") {
+            additionalDocs.innerHTML = `
+              <div class="mb-3">
+                <label class="form-label">Fotokopi KTP Calon Mempelai <span class="text-danger">*</span></label>
+                <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Surat Permohonan dari Desa/Kelurahan <span class="text-danger">*</span></label>
+                <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required>
+              </div>
+            `;
+          }
+        });
+      });
+    </script>
+
+    <!-- dropdown profil user logic -->
+    <script>
+      function toggleProfileDropdown() {
+        const dropdown = document.querySelector(".profile-dropdown");
+        dropdown.classList.toggle("show");
+      }
+
+      // Close dropdown when clicking outside
+      document.addEventListener("click", function (event) {
+        const dropdown = document.querySelector(".profile-dropdown");
+        const toggle = document.querySelector(".profile-dropdown-toggle");
+
+        if (!dropdown.contains(event.target)) {
+          dropdown.classList.remove("show");
+        }
+      });
+    </script>
+  </body>
+</html>

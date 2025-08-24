@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- icon link -->
+    <link
+      rel="shortcut icon"
+      href="../assets/icons/favicon.ico"
+      type="image/x-icon"
+    />
+    <title>Kontak WhatsApp Masyarakat - Admin SIPEL</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-2 col-md-3 sidebar p-0">
+          <!-- Brand -->
+          <div class="p-3">
+            <div class="sidebar-brand">
+              <img
+                src="../assets/img/logo.png"
+                alt="Logo SIPEL Camat"
+                class="brand-logo"
+              />
+              <div class="brand-text">
+                <div class="brand-title">SIPEL Camat</div>
+                <span>Ujung Bulu</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- list sidebar -->
+          <nav class="nav flex-column">
+            <a class="nav-link" href="dashboard.html"
+              ><i class="fas fa-home me-2"></i>Dashboard</a
+            >
+            <a class="nav-link" href="verifikasi-user.html"
+              ><i class="fas fa-user-check me-2"></i>Verifikasi User</a
+            >
+            <a class="nav-link" href="data-masyarakat.html"
+              ><i class="fas fa-users me-2"></i>Data Masyarakat</a
+            >
+            <a class="nav-link" href="manajemen-user.html"
+              ><i class="fas fa-user-gear me-2"></i>Manajemen User</a
+            >
+            <a class="nav-link" href="proses-surat.html"
+              ><i class="fas fa-file-alt me-2"></i>Proses Surat</a
+            >
+            <a class="nav-link" href="laporan.html"
+              ><i class="fas fa-chart-line me-2"></i>Laporan</a
+            >
+            <a class="nav-link active" href="pesan.html"
+              ><i class="fas fa-envelope me-2"></i>Pesan</a
+            >
+            <hr class="my-3 opacity-50" />
+            <a class="nav-link" href="../login.html"
+              ><i class="fas fa-sign-out-alt me-2"></i>Keluar</a
+            >
+          </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-10 col-md-9">
+          <!-- Top Navbar -->
+          <div class="top-navbar">
+            <div class="navbar-brand d-flex align-items-center">
+              <img
+                src="../assets/img/logo.png"
+                alt="Logo SIPEL Camat"
+                class="navbar-logo-sm me-2"
+              />
+              Dashboard Administrator
+            </div>
+            <div class="profile-dropdown">
+              <button
+                class="profile-dropdown-toggle"
+                onclick="toggleProfileDropdown()"
+              >
+                <img src="../assets/img/profil.jpg" alt="Profile" />
+                <div class="profile-info">
+                  <span class="profile-name">Muh Izhat</span>
+                  <span class="profile-role">Administrator</span>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="profile-dropdown-menu">
+                <a href="profil.html" class="profile-dropdown-item">
+                  <i class="fas fa-user"></i>
+                  <span>Profil Saya</span>
+                </a>
+                <div class="profile-dropdown-divider"></div>
+                <a href="../login.html" class="profile-dropdown-item">
+                  <i class="fas fa-sign-out-alt"></i>
+                  <span>Keluar</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4">
+            <!-- Header -->
+            <div class="mb-4">
+              <h2 class="fw-bold d-flex align-items-center gap-2">
+                <i class="fab fa-whatsapp text-success"></i>Kontak WhatsApp
+                Warga
+              </h2>
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item">
+                    <a href="dashboard.html">Dashboard</a>
+                  </li>
+                  <li class="breadcrumb-item active">Kontak WhatsApp</li>
+                </ol>
+              </nav>
+            </div>
+            <p class="text-muted small mb-4">
+              Gunakan WhatsApp untuk menghubungi pemohon secara langsung. Klik
+              nomor untuk membuka chat.
+            </p>
+            <div class="row g-4">
+              <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                  <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-center mb-3">
+                      <div
+                        class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3"
+                        style="width: 56px; height: 56px"
+                      >
+                        <i class="fas fa-user"></i>
+                      </div>
+                      <div>
+                        <h6 class="mb-0">Ahmad Rizki</h6>
+                        <small class="text-muted">NIK: 7302xxxxxxxxxx</small>
+                      </div>
+                    </div>
+                    <p class="small text-muted flex-grow-1 mb-2">
+                      Pemohon aktif - 2 permohonan berjalan.
+                    </p>
+                    <a
+                      target="_blank"
+                      href="https://wa.me/6281111111111?text=Halo%20Ahmad,%20Admin%20menindaklanjuti%20permohonan%20Anda."
+                      class="btn btn-success btn-sm w-100"
+                      ><i class="fab fa-whatsapp me-1"></i>WhatsApp</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                  <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-center mb-3">
+                      <div
+                        class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center me-3"
+                        style="width: 56px; height: 56px"
+                      >
+                        <i class="fas fa-user"></i>
+                      </div>
+                      <div>
+                        <h6 class="mb-0">Sari Dewi</h6>
+                        <small class="text-muted">NIK: 7302xxxxxxxxxx</small>
+                      </div>
+                    </div>
+                    <p class="small text-muted flex-grow-1 mb-2">
+                      Menunggu kelengkapan dokumen.
+                    </p>
+                    <a
+                      target="_blank"
+                      href="https://wa.me/6281222222222?text=Halo%20Sari,%20Mohon%20lengkapi%20dokumen%20permohonan%20Anda."
+                      class="btn btn-success btn-sm w-100"
+                      ><i class="fab fa-whatsapp me-1"></i>WhatsApp</a
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm h-100">
+                  <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-center mb-3">
+                      <div
+                        class="rounded-circle bg-warning text-white d-flex align-items-center justify-content-center me-3"
+                        style="width: 56px; height: 56px"
+                      >
+                        <i class="fas fa-user"></i>
+                      </div>
+                      <div>
+                        <h6 class="mb-0">Budi Santoso</h6>
+                        <small class="text-muted">NIK: 7302xxxxxxxxxx</small>
+                      </div>
+                    </div>
+                    <p class="small text-muted flex-grow-1 mb-2">
+                      Surat siap tanda tangan.
+                    </p>
+                    <a
+                      target="_blank"
+                      href="https://wa.me/6281333333333?text=Halo%20Budi,%20Surat%20Anda%20sudah%20siap%20untuk%20ditandatangani."
+                      class="btn btn-success btn-sm w-100"
+                      ><i class="fab fa-whatsapp me-1"></i>WhatsApp</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Template Cepat (Dinamis) -->
+            <div class="card border-0 shadow-sm mt-5" id="templateSection">
+              <div
+                class="card-header bg-light d-flex flex-wrap align-items-center gap-3"
+              >
+                <div class="d-flex align-items-center gap-2">
+                  <i class="fas fa-bolt text-warning"></i>
+                  <strong>Template Pesan WhatsApp</strong>
+                </div>
+                <div
+                  class="btn-group btn-group-sm"
+                  role="group"
+                  aria-label="Jenis Template"
+                >
+                  <button
+                    type="button"
+                    class="btn btn-outline-primary active"
+                    data-template-tab="warga"
+                  >
+                    Umum
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    data-template-tab="pribadi"
+                  >
+                    Tindak Lanjut
+                  </button>
+                </div>
+                <button
+                  class="btn btn-sm btn-success ms-auto"
+                  id="btnAddTemplate"
+                >
+                  <i class="fas fa-plus me-1"></i>Tambah
+                </button>
+                <button
+                  class="btn btn-sm btn-outline-secondary"
+                  id="btnResetTemplate"
+                >
+                  <i class="fas fa-rotate-left me-1"></i>Reset Default
+                </button>
+              </div>
+              <div class="card-body">
+                <!-- Form Tambah/Edit -->
+                <form
+                  id="templateForm"
+                  class="border rounded p-3 mb-4 d-none bg-light"
+                >
+                  <input type="hidden" id="templateId" />
+                  <div class="row g-3 align-items-start">
+                    <div class="col-md-3">
+                      <label class="form-label small mb-1">Label</label>
+                      <input
+                        type="text"
+                        id="templateLabel"
+                        class="form-control form-control-sm"
+                        placeholder="Mis: Dokumen Kurang"
+                        required
+                      />
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label small mb-1">Kategori</label>
+                      <select
+                        id="templateKategori"
+                        class="form-select form-select-sm"
+                        required
+                      >
+                        <option value="warga">Umum</option>
+                        <option value="pribadi">Tindak Lanjut</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small mb-1">Teks Pesan</label>
+                      <textarea
+                        id="templateText"
+                        rows="2"
+                        class="form-control form-control-sm"
+                        placeholder="Isi pesan..."
+                        required
+                      ></textarea>
+                    </div>
+                    <div class="col-12 d-flex gap-2">
+                      <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="fas fa-save me-1"></i>Simpan
+                      </button>
+                      <button
+                        type="button"
+                        id="btnCancelEdit"
+                        class="btn btn-outline-secondary btn-sm"
+                      >
+                        Batal
+                      </button>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- Daftar Template -->
+                <div id="templateList" class="row g-3"></div>
+                <div class="mt-3 small text-muted">
+                  Klik template untuk menyalin. Ikon pensil untuk edit, tempat
+                  sampah untuk hapus.
+                  <span id="copyStatus" class="ms-2 text-success d-none"
+                    ><i class="fas fa-check me-1"></i>Tersalin</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="alert alert-info small mt-4 mb-0">
+              <i class="fas fa-info-circle me-1"></i> Nomor akan terbuka di
+              WhatsApp Web / aplikasi.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Dynamic Template Manager
+      (function () {
+        const KEY_WARGA = "waTemplatesWarga";
+        const KEY_PRIBADI = "waTemplatesPribadi";
+        const defaultWarga = [
+          {
+            id: "w1",
+            label: "Permohonan Diterima",
+            text: "Halo, permohonan Anda sudah kami terima dan dalam proses verifikasi awal.",
+          },
+          {
+            id: "w2",
+            label: "Verifikasi OK",
+            text: "Halo, permohonan Anda berhasil diverifikasi.",
+          },
+          {
+            id: "w3",
+            label: "Masuk TTD",
+            text: "Halo, permohonan Anda sudah masuk tahap tanda tangan.",
+          },
+          {
+            id: "w4",
+            label: "Selesai",
+            text: "Halo, surat Anda sudah selesai. Silakan unduh atau ambil di kantor.",
+          },
+        ];
+        const defaultPribadi = [
+          {
+            id: "p1",
+            label: "Dokumen Kurang",
+            text: "Halo, mohon melengkapi dokumen: (sebutkan).",
+          },
+          {
+            id: "p2",
+            label: "Unggah Ulang",
+            text: "Halo, mohon unggah ulang dokumen karena file sebelumnya kurang jelas.",
+          },
+          {
+            id: "p3",
+            label: "Ambil di Kantor",
+            text: "Halo, surat Anda sudah jadi. Silakan ambil di kantor mulai besok pukul 09:00.",
+          },
+          {
+            id: "p4",
+            label: "Perbaiki Data",
+            text: "Halo, mohon perbaiki data (sebutkan) agar proses dapat dilanjutkan.",
+          },
+          {
+            id: "p5",
+            label: "Konfirmasi Jadwal",
+            text: "Halo, mohon konfirmasi jadwal pengambilan / kehadiran Anda.",
+          },
+        ];
+
+        function load(key, fallback) {
+          try {
+            const data = JSON.parse(localStorage.getItem(key));
+            return Array.isArray(data) ? data : fallback;
+          } catch (e) {
+            return fallback;
+          }
+        }
+        function save(key, arr) {
+          localStorage.setItem(key, JSON.stringify(arr));
+        }
+
+        let warga = load(KEY_WARGA, defaultWarga);
+        let pribadi = load(KEY_PRIBADI, defaultPribadi);
+        let activeTab = "warga";
+
+        const listEl = document.getElementById("templateList");
+        const form = document.getElementById("templateForm");
+        const btnAdd = document.getElementById("btnAddTemplate");
+        const btnReset = document.getElementById("btnResetTemplate");
+        const btnCancel = document.getElementById("btnCancelEdit");
+        const inpId = document.getElementById("templateId");
+        const inpLabel = document.getElementById("templateLabel");
+        const inpKategori = document.getElementById("templateKategori");
+        const inpText = document.getElementById("templateText");
+        const statusEl = document.getElementById("copyStatus");
+
+        function currentArr() {
+          return activeTab === "warga" ? warga : pribadi;
+        }
+        function setArr(arr) {
+          if (activeTab === "warga") {
+            warga = arr;
+            save(KEY_WARGA, warga);
+          } else {
+            pribadi = arr;
+            save(KEY_PRIBADI, pribadi);
+          }
+        }
+
+        function render() {
+          listEl.innerHTML = "";
+          currentArr().forEach((t) => {
+            const col = document.createElement("div");
+            col.className = "col-sm-6 col-lg-3";
+            col.innerHTML = `
+                <div class="position-relative">
+                  <button class="btn btn-outline-${
+                    activeTab === "warga" ? "secondary" : "dark"
+                  } w-100 text-start btn-template" data-id="${
+              t.id
+            }" data-text="${t.text.replace(/"/g, "&quot;")}">
+                    <i class="fas fa-comment-dots me-1"></i>${t.label}
+                  </button>
+                  <div class="position-absolute top-0 end-0 mt-1 me-1 d-flex gap-1">
+                    <button class="btn btn-sm btn-light border btn-edit p-1" data-id="${
+                      t.id
+                    }" title="Edit"><i class="fas fa-pen"></i></button>
+                    <button class="btn btn-sm btn-light border btn-del p-1" data-id="${
+                      t.id
+                    }" title="Hapus"><i class="fas fa-trash text-danger"></i></button>
+                  </div>
+                </div>`;
+            listEl.appendChild(col);
+          });
+          wireButtons();
+        }
+
+        function wireButtons() {
+          listEl.querySelectorAll(".btn-template").forEach((btn) => {
+            if (!btn.dataset.wired) {
+              btn.addEventListener("click", () => {
+                navigator.clipboard.writeText(btn.dataset.text).then(() => {
+                  if (statusEl) {
+                    statusEl.classList.remove("d-none");
+                    setTimeout(() => statusEl.classList.add("d-none"), 2000);
+                  }
+                });
+              });
+              btn.dataset.wired = "1";
+            }
+          });
+          listEl.querySelectorAll(".btn-edit").forEach((b) => {
+            b.onclick = () => startEdit(b.dataset.id);
+          });
+          listEl.querySelectorAll(".btn-del").forEach((b) => {
+            b.onclick = () => deleteTemplate(b.dataset.id);
+          });
+        }
+
+        function startEdit(id) {
+          const arr = currentArr();
+          const t = arr.find((x) => x.id === id);
+          if (!t) return;
+          inpId.value = t.id;
+          inpLabel.value = t.label;
+          inpText.value = t.text;
+          inpKategori.value = activeTab;
+          form.classList.remove("d-none");
+          inpLabel.focus();
+        }
+        function deleteTemplate(id) {
+          if (!confirm("Hapus template ini?")) return;
+          let arr = currentArr().filter((t) => t.id !== id);
+          setArr(arr);
+          render();
+        }
+
+        btnAdd.addEventListener("click", () => {
+          form.classList.toggle("d-none");
+          if (!form.classList.contains("d-none")) {
+            inpId.value = "";
+            inpLabel.value = "";
+            inpText.value = "";
+            inpKategori.value = activeTab;
+            inpLabel.focus();
+          }
+        });
+        btnReset.addEventListener("click", () => {
+          if (!confirm("Kembalikan ke template default tab ini?")) return;
+          if (activeTab === "warga") {
+            warga = JSON.parse(JSON.stringify(defaultWarga));
+            save(KEY_WARGA, warga);
+          } else {
+            pribadi = JSON.parse(JSON.stringify(defaultPribadi));
+            save(KEY_PRIBADI, pribadi);
+          }
+          render();
+        });
+        btnCancel.addEventListener("click", () => {
+          form.classList.add("d-none");
+        });
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const id = inpId.value.trim();
+          const label = inpLabel.value.trim();
+          const kat = inpKategori.value;
+          const text = inpText.value.trim();
+          if (!label || !text) return;
+          let targetArr = kat === "warga" ? warga : pribadi;
+          if (id) {
+            const idx = targetArr.findIndex((t) => t.id === id);
+            if (idx > -1) {
+              targetArr[idx].label = label;
+              targetArr[idx].text = text;
+            }
+          } else {
+            targetArr.push({
+              id: kat.charAt(0) + Date.now().toString(36),
+              label,
+              text,
+            });
+          }
+          if (kat === "warga") {
+            warga = targetArr;
+            save(KEY_WARGA, warga);
+          } else {
+            pribadi = targetArr;
+            save(KEY_PRIBADI, pribadi);
+          }
+          // switch tab if kategori berbeda
+          activeTab = kat;
+          updateTabUI();
+          form.classList.add("d-none");
+          render();
+        });
+
+        // Tab switching
+        document.querySelectorAll("[data-template-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeTab = btn.getAttribute("data-template-tab");
+            updateTabUI();
+            render();
+          });
+        });
+        function updateTabUI() {
+          document.querySelectorAll("[data-template-tab]").forEach((b) => {
+            b.classList.toggle(
+              "active",
+              b.getAttribute("data-template-tab") === activeTab
+            );
+            b.classList.toggle(
+              "btn-outline-primary",
+              b.getAttribute("data-template-tab") === "warga" &&
+                b.classList.contains("active")
+            );
+          });
+        }
+        // Initial
+        updateTabUI();
+        render();
+      })();
+    </script>
+
+    <script>
+      function toggleProfileDropdown() {
+        const dropdown = document.querySelector(".profile-dropdown");
+        dropdown.classList.toggle("show");
+      }
+
+      // Close dropdown when clicking outside
+      document.addEventListener("click", function (event) {
+        const dropdown = document.querySelector(".profile-dropdown");
+        const toggle = document.querySelector(".profile-dropdown-toggle");
+
+        if (!dropdown.contains(event.target)) {
+          dropdown.classList.remove("show");
+        }
+      });
+    </script>
+  </body>
+</html>

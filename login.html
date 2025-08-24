@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- icon link -->
+    <link
+      rel="shortcut icon"
+      href="../assets/icons/favicon.ico"
+      type="image/x-icon"
+    />
+    <title>Login - Sistem Informasi Pelayanan Umum</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
+    <div
+      class="login-wrapper py-5"
+      style="
+        min-height: 100vh;
+        background: linear-gradient(135deg, #136dc7, #0ca5c1);
+      "
+    >
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-xl-5 col-lg-6 col-md-8">
+            <div class="text-center mb-4 text-white">
+              <img
+                src="../assets/img/logo.png"
+                alt="Logo"
+                style="width: 78px; height: 78px; object-fit: contain"
+                class="mb-2"
+              />
+              <h1 class="h3 fw-bold mb-1">Masuk ke SIPEL</h1>
+              <p class="mb-0 opacity-75 small">
+                Gunakan email dan password yang telah terdaftar.
+              </p>
+            </div>
+            <div class="card border-0 shadow-sm overflow-hidden">
+              <div class="progress" style="height: 4px">
+                <div class="progress-bar bg-info w-100"></div>
+              </div>
+              <div class="card-body p-4 p-lg-5">
+                <form id="loginForm" novalidate>
+                  <div class="mb-4">
+                    <h6
+                      class="text-uppercase text-primary fw-bold small mb-3 d-flex align-items-center"
+                    >
+                      <i class="fas fa-user-check me-2"></i>Identitas
+                    </h6>
+                    <div class="mb-3">
+                      <label for="email" class="form-label">Email *</label>
+                      <div class="input-group">
+                        <span class="input-group-text"
+                          ><i class="fas fa-envelope"></i
+                        ></span>
+                        <input
+                          type="email"
+                          class="form-control"
+                          id="email"
+                          placeholder="nama@contoh.com"
+                          required
+                        />
+                        <div class="invalid-feedback">Email tidak valid.</div>
+                      </div>
+                    </div>
+                    <div class="mb-2">
+                      <label for="password" class="form-label"
+                        >Password *</label
+                      >
+                      <div class="input-group">
+                        <span class="input-group-text"
+                          ><i class="fas fa-lock"></i
+                        ></span>
+                        <input
+                          type="password"
+                          class="form-control"
+                          id="password"
+                          placeholder="Password"
+                          minlength="6"
+                          required
+                        />
+                        <button
+                          class="btn btn-outline-secondary"
+                          type="button"
+                          id="togglePassword"
+                        >
+                          <i class="fas fa-eye"></i>
+                        </button>
+                        <div class="invalid-feedback">
+                          Password minimal 6 karakter.
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="d-flex justify-content-between align-items-center mb-3 small"
+                    >
+                      <div class="form-check mb-0">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          id="rememberMe"
+                        />
+                        <label class="form-check-label" for="rememberMe"
+                          >Ingat saya</label
+                        >
+                      </div>
+                      <a href="#" class="text-decoration-none"
+                        >Lupa Password?</a
+                      >
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <h6
+                      class="text-uppercase text-primary fw-bold small mb-3 d-flex align-items-center"
+                    >
+                      <i class="fas fa-users-cog me-2"></i>Pilih Role
+                    </h6>
+                    <div class="row g-2" id="roleGroup">
+                      <div class="col-6">
+                        <input
+                          type="radio"
+                          class="btn-check"
+                          name="role"
+                          id="masyarakat"
+                          value="masyarakat"
+                          checked
+                        />
+                        <label
+                          class="btn btn-outline-success w-100"
+                          for="masyarakat"
+                          ><i class="fas fa-user me-1"></i>Masyarakat</label
+                        >
+                      </div>
+                      <div class="col-6">
+                        <input
+                          type="radio"
+                          class="btn-check"
+                          name="role"
+                          id="admin"
+                          value="admin"
+                        />
+                        <label class="btn btn-outline-success w-100" for="admin"
+                          ><i class="fas fa-user-shield me-1"></i>Admin</label
+                        >
+                      </div>
+                      <div class="col-6">
+                        <input
+                          type="radio"
+                          class="btn-check"
+                          name="role"
+                          id="pengelola"
+                          value="pengelola"
+                        />
+                        <label
+                          class="btn btn-outline-success w-100"
+                          for="pengelola"
+                          ><i class="fas fa-user-cog me-1"></i>Pengelola</label
+                        >
+                      </div>
+                      <div class="col-6">
+                        <input
+                          type="radio"
+                          class="btn-check"
+                          name="role"
+                          id="camat"
+                          value="camat"
+                        />
+                        <label class="btn btn-outline-success w-100" for="camat"
+                          ><i class="fas fa-user-tie me-1"></i>Camat</label
+                        >
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="btn btn-primary w-100 py-2 fw-semibold"
+                  >
+                    <i class="fas fa-sign-in-alt me-2"></i>Masuk
+                  </button>
+                  <div class="text-center mt-3 small">
+                    Belum punya akun? <a href="register.html">Daftar</a>
+                  </div>
+                </form>
+              </div>
+            </div>
+            <div class="text-center mt-4">
+              <a href="index.html" class="text-white text-decoration-none small"
+                ><i class="fas fa-arrow-left me-2"></i>Kembali ke Beranda</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Toggle password visibility
+      (function () {
+        const toggle = document.getElementById("togglePassword");
+        const pwd = document.getElementById("password");
+        if (toggle && pwd) {
+          toggle.addEventListener("click", () => {
+            const isPwd = pwd.type === "password";
+            pwd.type = isPwd ? "text" : "password";
+            toggle.innerHTML = isPwd
+              ? '<i class="fas fa-eye-slash"></i>'
+              : '<i class="fas fa-eye"></i>';
+          });
+        }
+      })();
+
+      // Simple validation + redirect mapping
+      const form = document.getElementById("loginForm");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("email");
+        const pwd = document.getElementById("password");
+        let valid = true;
+        if (!email.checkValidity()) {
+          email.classList.add("is-invalid");
+          valid = false;
+        } else {
+          email.classList.remove("is-invalid");
+        }
+        if (!pwd.checkValidity()) {
+          pwd.classList.add("is-invalid");
+          valid = false;
+        } else {
+          pwd.classList.remove("is-invalid");
+        }
+        if (!valid) return;
+        const role = document.querySelector('input[name="role"]:checked').value;
+        const route =
+          {
+            masyarakat: "masyarakat/dashboard.html",
+            admin: "admin/dashboard.html",
+            pengelola: "pengelola/dashboard.html",
+            camat: "camat/dashboard.html",
+          }[role] || "index.html";
+        // Simulasi delay login
+        form.querySelector('button[type="submit"]').disabled = true;
+        setTimeout(() => {
+          window.location.href = route;
+        }, 400);
+      });
+    </script>
+  </body>
+</html>

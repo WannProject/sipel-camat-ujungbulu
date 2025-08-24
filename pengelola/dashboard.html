@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- icon link -->
+    <link
+      rel="shortcut icon"
+      href="../assets/icons/favicon.ico"
+      type="image/x-icon"
+    />
+    <title>Dashboard Pengelola - SIPEL</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-2 col-md-3 sidebar p-0">
+          <!-- Tombol Close Sidebar (hanya mobile) -->
+          <button
+            class="btn btn-close-sidebar d-lg-none"
+            id="closeSidebarBtn"
+            type="button"
+            aria-label="Tutup Sidebar"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+          <!-- Brand -->
+          <div class="p-3">
+            <div class="sidebar-brand">
+              <img
+                src="../assets/img/logo.png"
+                alt="Logo SIPEL Camat"
+                class="brand-logo"
+              />
+              <div class="brand-text">
+                <div class="brand-title">SIPEL Camat</div>
+                <span>Ujung Bulu</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- sidebar link -->
+          <nav class="nav flex-column">
+            <a class="nav-link active" href="#"
+              ><i class="fas fa-home me-2"></i>Dashboard</a
+            >
+            <a class="nav-link" href="kelola-surat.html"
+              ><i class="fas fa-file-alt me-2"></i>Kelola Surat</a
+            >
+            <hr class="my-3 opacity-50" />
+            <a class="nav-link" href="../login.html"
+              ><i class="fas fa-sign-out-alt me-2"></i>Keluar</a
+            >
+          </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-10 col-md-9">
+          <!-- Topbar -->
+          <div class="top-navbar">
+            <div class="navbar-brand d-flex align-items-center">
+              <button
+                class="btn btn-outline-primary d-lg-none me-2"
+                id="hamburgerBtn"
+                type="button"
+                aria-label="Toggle sidebar"
+              >
+                <i class="fas fa-bars fa-lg"></i>
+              </button>
+              <span>Pengelola Surat</span>
+            </div>
+
+            <!-- profile dropdown -->
+            <div class="profile-dropdown">
+              <button
+                class="profile-dropdown-toggle"
+                onclick="toggleProfileDropdown()"
+              >
+                <img src="../assets/img/profil.jpg" alt="Profile" />
+                <div class="profile-info">
+                  <span class="profile-name">Muh. Izhat</span>
+                  <span class="profile-role">Pengelola Surat</span>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="profile-dropdown-menu">
+                <a href="profil.html" class="profile-dropdown-item">
+                  <i class="fas fa-user"></i>
+                  <span>Profil Saya</span>
+                </a>
+                <div class="profile-dropdown-divider"></div>
+                <a href="../login.html" class="profile-dropdown-item">
+                  <i class="fas fa-sign-out-alt"></i>
+                  <span>Keluar</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <h2 class="fw-bold">Dashboard Pengelola Data</h2>
+                <p class="text-muted mb-0">
+                  Selamat datang, kelola permohonan surat masyarakat
+                </p>
+              </div>
+              <div class="text-end">
+                <small class="text-muted"
+                  >Terakhir login: Hari ini, 08:30 WIB</small
+                >
+              </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row g-4 mb-4">
+              <div class="col-lg-3 col-md-6">
+                <div class="card stats-card border-primary">
+                  <div class="card-body">
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <div>
+                        <h3 class="card-title text-primary mb-1">18</h3>
+                        <p class="card-text">Surat Masuk Hari Ini</p>
+                      </div>
+                      <i class="fas fa-inbox text-primary fa-2x opacity-75"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6">
+                <div
+                  class="card stats-card border-0 shadow-sm"
+                  style="border-left-color: #ffc107 !important"
+                >
+                  <div class="card-body">
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <div>
+                        <h3 class="fw-bold text-warning mb-1">12</h3>
+                        <small class="text-muted">Menunggu Proses</small>
+                      </div>
+                      <i class="fas fa-clock text-warning fa-2x opacity-75"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6">
+                <div
+                  class="card stats-card border-0 shadow-sm"
+                  style="border-left-color: #198754 !important"
+                >
+                  <div class="card-body">
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <div>
+                        <h3 class="fw-bold text-success mb-1">86</h3>
+                        <small class="text-muted"
+                          >Surat Selesai Bulan Ini</small
+                        >
+                      </div>
+                      <i
+                        class="fas fa-check-circle text-success fa-2x opacity-75"
+                      ></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6">
+                <div
+                  class="card stats-card border-0 shadow-sm"
+                  style="border-left-color: #dc3545 !important"
+                >
+                  <div class="card-body">
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <div>
+                        <h3 class="fw-bold text-danger mb-1">3</h3>
+                        <small class="text-muted">Butuh Perhatian</small>
+                      </div>
+                      <i
+                        class="fas fa-exclamation-triangle text-danger fa-2x opacity-75"
+                      ></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Main Content Row -->
+            <div class="row g-4">
+              <!-- Surat Permohonan Terbaru -->
+              <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-header bg-white border-bottom">
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <h5 class="mb-0">
+                        <i class="fas fa-file-alt me-2 text-primary"></i
+                        >Permohonan Surat Terbaru
+                      </h5>
+                      <a
+                        href="kelola-surat.html"
+                        class="btn btn-sm btn-outline-primary"
+                        >Lihat Semua</a
+                      >
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table table-hover">
+                        <thead class="table-light">
+                          <tr>
+                            <th>No. Surat</th>
+                            <th>Pemohon</th>
+                            <th>Jenis Surat</th>
+                            <th>Status</th>
+                            <th>Tanggal</th>
+                            <th>Aksi</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td><strong>SRT-015-2024</strong></td>
+                            <td>Maya Sari</td>
+                            <td>Surat Keterangan Domisili</td>
+                            <td>
+                              <span class="badge bg-warning">Menunggu</span>
+                            </td>
+                            <td>06 Feb 2024</td>
+                            <td>
+                              <button class="btn btn-sm btn-primary">
+                                <i class="fas fa-edit me-1"></i>Kelola
+                              </button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td><strong>SRT-014-2024</strong></td>
+                            <td>Rudi Hartono</td>
+                            <td>Surat Pengantar SKCK</td>
+                            <td><span class="badge bg-info">Diproses</span></td>
+                            <td>06 Feb 2024</td>
+                            <td>
+                              <button class="btn btn-sm btn-primary">
+                                <i class="fas fa-edit me-1"></i>Kelola
+                              </button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td><strong>SRT-013-2024</strong></td>
+                            <td>Lisa Permata</td>
+                            <td>Surat Keterangan Usaha</td>
+                            <td>
+                              <span class="badge bg-warning">Menunggu</span>
+                            </td>
+                            <td>05 Feb 2024</td>
+                            <td>
+                              <button class="btn btn-sm btn-primary">
+                                <i class="fas fa-edit me-1"></i>Kelola
+                              </button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td><strong>SRT-012-2024</strong></td>
+                            <td>Eko Prasetyo</td>
+                            <td>Surat Keterangan Penghasilan</td>
+                            <td>
+                              <span class="badge bg-success">Selesai</span>
+                            </td>
+                            <td>05 Feb 2024</td>
+                            <td>
+                              <button class="btn btn-sm btn-outline-info">
+                                <i class="fas fa-eye me-1"></i>Lihat
+                              </button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Activity Feed -->
+              <div class="col-lg-4">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0">
+                      <i class="fas fa-history me-2 text-success"></i>Aktivitas
+                      Terbaru
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="activity-item new">
+                      <h6 class="mb-1">Permohonan Baru</h6>
+                      <p class="mb-1 small">
+                        Maya Sari mengajukan surat keterangan domisili
+                      </p>
+                      <small class="text-muted">5 menit yang lalu</small>
+                    </div>
+                    <div class="activity-item process">
+                      <h6 class="mb-1">Surat Diproses</h6>
+                      <p class="mb-1 small">
+                        SRT-014-2024 sedang dalam tahap verifikasi
+                      </p>
+                      <small class="text-muted">15 menit yang lalu</small>
+                    </div>
+                    <div class="activity-item completed">
+                      <h6 class="mb-1">Surat Selesai</h6>
+                      <p class="mb-1 small">
+                        SRT-012-2024 telah selesai diproses
+                      </p>
+                      <small class="text-muted">1 jam yang lalu</small>
+                    </div>
+                    <div class="activity-item new">
+                      <h6 class="mb-1">Permohonan Baru</h6>
+                      <p class="mb-1 small">
+                        Lisa Permata mengajukan surat keterangan usaha
+                      </p>
+                      <small class="text-muted">2 jam yang lalu</small>
+                    </div>
+                    <div class="activity-item completed">
+                      <h6 class="mb-1">Surat Selesai</h6>
+                      <p class="mb-1 small">
+                        SRT-011-2024 telah selesai diproses
+                      </p>
+                      <small class="text-muted">3 jam yang lalu</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chart Section -->
+            <div class="row g-4 mt-4">
+              <div class="col-lg-6">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0">
+                      <i class="fas fa-chart-line me-2 text-primary"></i
+                      >Statistik Permohonan Mingguan
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="chart-container">
+                      <canvas id="weeklyChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0">
+                      <i class="fas fa-chart-pie me-2 text-success"></i>Jenis
+                      Surat Paling Banyak
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-6">
+                        <div class="d-flex align-items-center mb-3">
+                          <div
+                            class="bg-primary rounded me-2"
+                            style="width: 12px; height: 12px"
+                          ></div>
+                          <span class="small">Keterangan Domisili</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                          <div
+                            class="bg-success rounded me-2"
+                            style="width: 12px; height: 12px"
+                          ></div>
+                          <span class="small">Pengantar SKCK</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                          <div
+                            class="bg-warning rounded me-2"
+                            style="width: 12px; height: 12px"
+                          ></div>
+                          <span class="small">Keterangan Usaha</span>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <h4 class="text-primary">45%</h4>
+                        <h4 class="text-success">30%</h4>
+                        <h4 class="text-warning">25%</h4>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Weekly Chart
+        const ctx = document.getElementById("weeklyChart").getContext("2d");
+        new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"],
+            datasets: [
+              {
+                label: "Permohonan Masuk",
+                data: [12, 19, 15, 17, 14, 8, 5],
+                borderColor: "#0d6efd",
+                backgroundColor: "rgba(13, 110, 253, 0.1)",
+                tension: 0.4,
+              },
+              {
+                label: "Surat Selesai",
+                data: [8, 15, 12, 14, 11, 6, 4],
+                borderColor: "#198754",
+                backgroundColor: "rgba(25, 135, 84, 0.1)",
+                tension: 0.4,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                beginAtZero: true,
+              },
+            },
+          },
+        });
+
+        // Hamburger sidebar toggle
+        const sidebar = document.querySelector(".sidebar");
+        const hamburgerBtn = document.getElementById("hamburgerBtn");
+        const closeSidebarBtn = document.getElementById("closeSidebarBtn");
+
+        function updateSidebarCloseBtn() {
+          // Tampilkan tombol close hanya jika sidebar sedang tampil di mobile
+          if (
+            window.innerWidth <= 991.98 &&
+            sidebar.classList.contains("show-sidebar")
+          ) {
+            closeSidebarBtn.style.display = "block";
+          } else {
+            closeSidebarBtn.style.display = "none";
+          }
+        }
+
+        hamburgerBtn.addEventListener("click", function () {
+          sidebar.classList.toggle("show-sidebar");
+          updateSidebarCloseBtn();
+        });
+
+        closeSidebarBtn.addEventListener("click", function () {
+          sidebar.classList.remove("show-sidebar");
+          updateSidebarCloseBtn();
+        });
+
+        // Sembunyikan tombol close jika resize ke desktop
+        window.addEventListener("resize", updateSidebarCloseBtn);
+
+        // Tutup sidebar jika klik di luar sidebar pada mobile
+        document.addEventListener("click", function (event) {
+          if (
+            window.innerWidth <= 991.98 &&
+            sidebar.classList.contains("show-sidebar") &&
+            !sidebar.contains(event.target) &&
+            event.target !== hamburgerBtn
+          ) {
+            sidebar.classList.remove("show-sidebar");
+            updateSidebarCloseBtn();
+          }
+        });
+
+        function toggleProfileDropdown() {
+          const dropdown = document.querySelector(".profile-dropdown");
+          dropdown.classList.toggle("show");
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener("click", function (event) {
+          const dropdown = document.querySelector(".profile-dropdown");
+          const toggle = document.querySelector(".profile-dropdown-toggle");
+
+          if (!dropdown.contains(event.target)) {
+            dropdown.classList.remove("show");
+          }
+        });
+        // Expose to global (if needed by inline onclick)
+        window.toggleProfileDropdown = toggleProfileDropdown;
+      });
+    </script>
+  </body>
+</html>

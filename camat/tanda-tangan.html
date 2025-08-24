@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- icon link -->
+    <link
+      rel="shortcut icon"
+      href="../assets/icons/favicon.ico"
+      type="image/x-icon"
+    />
+    <title>Tanda Tangan Digital - Kepala Camat SIPEL</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-2 col-md-3 sidebar p-0">
+          <!-- Brand -->
+          <div class="p-3">
+            <div class="sidebar-brand">
+              <img
+                src="../assets/img/logo.png"
+                alt="Logo SIPEL Camat"
+                class="brand-logo"
+              />
+              <div class="brand-text">
+                <div class="brand-title">SIPEL Camat</div>
+                <span>Ujung Bulu</span>
+              </div>
+            </div>
+          </div>
+          <nav class="nav flex-column">
+            <a class="nav-link" href="dashboard.html"
+              ><i class="fas fa-home me-2"></i>Dashboard</a
+            >
+            <a class="nav-link active" href="tanda-tangan.html"
+              ><i class="fas fa-signature me-2"></i>Tanda Tangan</a
+            >
+            <hr class="my-3 opacity-50" />
+            <a class="nav-link" href="../login.html"
+              ><i class="fas fa-sign-out-alt me-2"></i>Keluar</a
+            >
+          </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-10 col-md-9">
+          <!-- Topbar -->
+          <div class="top-navbar">
+            <div class="navbar-brand d-flex align-items-center">
+              <img
+                src="../assets/img/logo.png"
+                alt="Logo SIPEL Camat"
+                class="navbar-logo-sm me-2"
+              />
+              Dashboard Kepala Camat
+            </div>
+            <div class="profile-dropdown">
+              <button
+                class="profile-dropdown-toggle"
+                onclick="toggleProfileDropdown()"
+              >
+                <img src="../assets/img/profil.jpg" alt="Profile" />
+                <div class="profile-info">
+                  <span class="profile-name">Muh. Izhat</span>
+                  <span class="profile-role">Kepala Camat</span>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="profile-dropdown-menu">
+                <a href="profil.html" class="profile-dropdown-item">
+                  <i class="fas fa-user"></i>
+                  <span>Profil Saya</span>
+                </a>
+                <div class="profile-dropdown-divider"></div>
+                <a href="../login.html" class="profile-dropdown-item">
+                  <i class="fas fa-sign-out-alt"></i>
+                  <span>Keluar</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="p-4">
+            <!-- Header -->
+            <div class="mb-4">
+              <h2 class="fw-bold">Tanda Tangan</h2>
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item">
+                    <a href="dashboard.html">Dashboard</a>
+                  </li>
+                  <li class="breadcrumb-item active">Tanda Tangan</li>
+                </ol>
+              </nav>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="card border-0 shadow-sm mb-4">
+              <!-- refresh dan reset -->
+              <div
+                class="card-header bg-light border-0 d-flex justify-content-between align-items-center pb-1"
+              >
+                <h6 class="mb-0">
+                  <i class="fas fa-filter text-primary me-2"></i>Filter Dokumen
+                </h6>
+                <div class="d-none d-sm-flex gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary btn-sm"
+                    onclick="refreshDocuments()"
+                  >
+                    <i class="fas fa-sync-alt me-1"></i>Refresh
+                  </button>
+                  <button
+                    type="reset"
+                    form="filterForm"
+                    class="btn btn-outline-danger btn-sm"
+                  >
+                    <i class="fas fa-undo me-1"></i>Reset
+                  </button>
+                </div>
+              </div>
+
+              <!-- field kolom filter -->
+              <div class="card-body pt-2">
+                <form id="filterForm" onsubmit="return false;">
+                  <div class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                      <label class="form-label" for="filterSearch"
+                        >Pencarian</label
+                      >
+                      <div class="input-group">
+                        <span class="input-group-text"
+                          ><i class="fas fa-search"></i
+                        ></span>
+                        <input
+                          id="filterSearch"
+                          type="text"
+                          class="form-control"
+                          placeholder="Cari nomor surat atau pemohon"
+                          aria-label="Cari nomor surat atau pemohon"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label" for="filterPriority"
+                        >Desa/Kelurahan</label
+                      >
+                      <select
+                        id="filterPriority"
+                        class="form-select"
+                        aria-label="Filter desa/kelurahan"
+                      >
+                        <option value="">Semua Desa/Kelurahan</option>
+                        <option value="urgent">Desa A</option>
+                        <option value="normal">Desa B</option>
+                        <option value="low">Desa C</option>
+                      </select>
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label" for="filterType"
+                        >Jenis Surat</label
+                      >
+                      <select
+                        id="filterType"
+                        class="form-select"
+                        aria-label="Filter jenis surat"
+                      >
+                        <option value="">Semua Jenis</option>
+                        <option value="domisili">Keterangan Domisili</option>
+                        <option value="skck">Pengantar SKCK</option>
+                        <option value="usaha">Keterangan Usaha</option>
+                        <option value="penghasilan">
+                          Keterangan Penghasilan
+                        </option>
+                      </select>
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label" for="filterDate">Tanggal</label>
+                      <input
+                        id="filterDate"
+                        type="date"
+                        class="form-control"
+                        aria-label="Filter tanggal"
+                      />
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label" for="filterSort">Urutkan</label>
+                      <select
+                        id="filterSort"
+                        class="form-select"
+                        aria-label="Urutkan"
+                      >
+                        <option value="">Urutkan</option>
+                        <option value="newest">Terbaru</option>
+                        <option value="oldest">Terlama</option>
+                        <option value="priority">Prioritas</option>
+                      </select>
+                    </div>
+                    <div class="col-12 d-sm-none">
+                      <div class="d-grid gap-2">
+                        <button
+                          class="btn btn-outline-secondary"
+                          type="button"
+                          onclick="refreshDocuments()"
+                        >
+                          <i class="fas fa-sync-alt me-1"></i>Refresh
+                        </button>
+                        <button class="btn btn-outline-danger" type="reset">
+                          <i class="fas fa-undo me-1"></i>Reset
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Documents Waiting for Signature -->
+            <div class="row g-4">
+              <!-- Document 1 -->
+              <div class="col-lg-6">
+                <div class="document-card card priority-urgent">
+                  <div
+                    class="card-header d-flex justify-content-between align-items-center"
+                  >
+                    <div>
+                      <h5 class="mb-0">SRT-015-2024</h5>
+                      <small class="text-muted"
+                        >Surat Keterangan Domisili</small
+                      >
+                    </div>
+                    <span class="badge bg-danger">Urgent</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="row g-2 mb-3">
+                      <div class="col-6">
+                        <small class="text-muted">Pemohon:</small>
+                        <p class="mb-0 fw-medium">Maya Sari</p>
+                      </div>
+                      <div class="col-6">
+                        <small class="text-muted">NIK:</small>
+                        <p class="mb-0">3201234567890126</p>
+                      </div>
+                      <div class="col-6">
+                        <small class="text-muted">Diajukan:</small>
+                        <p class="mb-0">06 Feb 2024</p>
+                      </div>
+                      <div class="col-6">
+                        <small class="text-muted">Waktu Tunggu:</small>
+                        <p class="mb-0 text-warning">2 jam</p>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <small class="text-muted">Keperluan:</small>
+                      <p class="mb-0">
+                        Untuk pendaftaran kuliah di universitas
+                      </p>
+                    </div>
+
+                    <div class="mb-3">
+                      <small class="text-muted">Status Dokumen:</small>
+                      <div class="progress mt-1" style="height: 8px">
+                        <div
+                          class="progress-bar bg-warning"
+                          role="progressbar"
+                          style="width: 90%"
+                        ></div>
+                      </div>
+                      <small class="text-muted"
+                        >Siap untuk ditandatangani</small
+                      >
+                    </div>
+
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <div>
+                        <button
+                          class="btn btn-sm btn-outline-info me-1"
+                          data-bs-toggle="modal"
+                          data-bs-target="#previewModal"
+                          onclick="loadDocument('SRT-015-2024')"
+                        >
+                          <i class="fas fa-eye me-1"></i>Preview
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary me-1">
+                          <i class="fas fa-download me-1"></i>Download
+                        </button>
+                      </div>
+                      <button
+                        class="btn btn-primary btn-sm"
+                        data-bs-toggle="modal"
+                        data-bs-target="#signModal"
+                        onclick="prepareSign('SRT-015-2024', 'Maya Sari', 'Surat Keterangan Domisili')"
+                      >
+                        <i class="fas fa-signature me-1"></i>Tanda Tangan
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Document 2 -->
+              <div class="col-lg-6">
+                <div class="document-card card priority-normal">
+                  <div
+                    class="card-header d-flex justify-content-between align-items-center"
+                  >
+                    <div>
+                      <h5 class="mb-0">SRT-014-2024</h5>
+                      <small class="text-muted">Surat Pengantar SKCK</small>
+                    </div>
+                    <span class="badge bg-warning">Normal</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="row g-2 mb-3">
+                      <div class="col-6">
+                        <small class="text-muted">Pemohon:</small>
+                        <p class="mb-0 fw-medium">Rudi Hartono</p>
+                      </div>
+                      <div class="col-6">
+                        <small class="text-muted">NIK:</small>
+                        <p class="mb-0">3201234567890127</p>
+                      </div>
+                      <div class="col-6">
+                        <small class="text-muted">Diajukan:</small>
+                        <p class="mb-0">06 Feb 2024</p>
+                      </div>
+                      <div class="col-6">
+                        <small class="text-muted">Waktu Tunggu:</small>
+                        <p class="mb-0 text-success">30 menit</p>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <small class="text-muted">Keperluan:</small>
+                      <p class="mb-0">Untuk melamar pekerjaan</p>
+                    </div>
+
+                    <div class="mb-3">
+                      <small class="text-muted">Status Dokumen:</small>
+                      <div class="progress mt-1" style="height: 8px">
+                        <div
+                          class="progress-bar bg-success"
+                          role="progressbar"
+                          style="width: 95%"
+                        ></div>
+                      </div>
+                      <small class="text-muted"
+                        >Siap untuk ditandatangani</small
+                      >
+                    </div>
+
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <div>
+                        <button
+                          class="btn btn-sm btn-outline-info me-1"
+                          data-bs-toggle="modal"
+                          data-bs-target="#previewModal"
+                        >
+                          <i class="fas fa-eye me-1"></i>Preview
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary me-1">
+                          <i class="fas fa-download me-1"></i>Download
+                        </button>
+                      </div>
+                      <button
+                        class="btn btn-primary btn-sm"
+                        data-bs-toggle="modal"
+                        data-bs-target="#signModal"
+                      >
+                        <i class="fas fa-signature me-1"></i>Tanda Tangan
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Document 3 -->
+              <div class="col-lg-6">
+                <div class="document-card card priority-normal">
+                  <div
+                    class="card-header d-flex justify-content-between align-items-center"
+                  >
+                    <div>
+                      <h5 class="mb-0">SRT-013-2024</h5>
+                      <small class="text-muted">Surat Keterangan Usaha</small>
+                    </div>
+                    <span class="badge bg-info">Normal</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="row g-2 mb-3">
+                      <div class="col-6">
+                        <small class="text-muted">Pemohon:</small>
+                        <p class="mb-0 fw-medium">Lisa Permata</p>
+                      </div>
+                      <div class="col-6">
+                        <small class="text-muted">NIK:</small>
+                        <p class="mb-0">3201234567890128</p>
+                      </div>
+                      <div class="col-6">
+                        <small class="text-muted">Diajukan:</small>
+                        <p class="mb-0">05 Feb 2024</p>
+                      </div>
+                      <div class="col-6">
+                        <small class="text-muted">Waktu Tunggu:</small>
+                        <p class="mb-0 text-info">1 hari</p>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <small class="text-muted">Keperluan:</small>
+                      <p class="mb-0">Untuk pengajuan kredit usaha mikro</p>
+                    </div>
+
+                    <div class="mb-3">
+                      <small class="text-muted">Status Dokumen:</small>
+                      <div class="progress mt-1" style="height: 8px">
+                        <div
+                          class="progress-bar bg-info"
+                          role="progressbar"
+                          style="width: 85%"
+                        ></div>
+                      </div>
+                      <small class="text-muted">Dalam proses verifikasi</small>
+                    </div>
+
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <div>
+                        <button
+                          class="btn btn-sm btn-outline-info me-1"
+                          data-bs-toggle="modal"
+                          data-bs-target="#previewModal"
+                        >
+                          <i class="fas fa-eye me-1"></i>Preview
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary me-1">
+                          <i class="fas fa-download me-1"></i>Download
+                        </button>
+                      </div>
+                      <button
+                        class="btn btn-primary btn-sm"
+                        data-bs-toggle="modal"
+                        data-bs-target="#signModal"
+                      >
+                        <i class="fas fa-signature me-1"></i>Tanda Tangan
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recently Signed -->
+              <div class="col-lg-6">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-header bg-success text-success">
+                    <h5 class="mb-0">
+                      <i class="fas fa-check-circle me-2"></i>Baru Saja
+                      Ditandatangani
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                      <div class="bg-success rounded me-3 p-2">
+                        <i class="fas fa-signature text-white"></i>
+                      </div>
+                      <div>
+                        <h6 class="mb-0">SRT-012-2024</h6>
+                        <small class="text-muted"
+                          >Eko Prasetyo - Keterangan Penghasilan</small
+                        >
+                        <br />
+                        <small class="text-success"
+                          >Ditandatangani 10 menit yang lalu</small
+                        >
+                      </div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                      <div class="bg-success rounded me-3 p-2">
+                        <i class="fas fa-signature text-white"></i>
+                      </div>
+                      <div>
+                        <h6 class="mb-0">SRT-011-2024</h6>
+                        <small class="text-muted"
+                          >Siti Rahayu - Keterangan Domisili</small
+                        >
+                        <br />
+                        <small class="text-success"
+                          >Ditandatangani 25 menit yang lalu</small
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Statistics Summary -->
+            <div class="row g-4 mt-4">
+              <div class="col-12">
+                <div class="signing-ceremony">
+                  <h3>
+                    <i class="fas fa-award me-2"></i>Statistik Tanda Tangan Hari
+                    Ini
+                  </h3>
+                  <div class="row text-center mt-4">
+                    <div class="col-md-3">
+                      <h2>12</h2>
+                      <p class="mb-0">Surat Ditandatangani</p>
+                    </div>
+                    <div class="col-md-3">
+                      <h2>8</h2>
+                      <p class="mb-0">Menunggu Tanda Tangan</p>
+                    </div>
+                    <div class="col-md-3">
+                      <h2>2.5 jam</h2>
+                      <p class="mb-0">Rata-rata Waktu Proses</p>
+                    </div>
+                    <div class="col-md-3">
+                      <h2>98%</h2>
+                      <p class="mb-0">Tingkat Kepuasan</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Document Preview Modal -->
+    <div class="modal fade" id="previewModal" tabindex="-1">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              Preview Dokumen - <span id="previewTitle">SRT-015-2024</span>
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div
+              class="document-viewer d-flex align-items-center justify-content-center"
+            >
+              <div class="text-center text-muted">
+                <i class="fas fa-file-pdf fa-4x mb-3"></i>
+                <h5>Preview Dokumen</h5>
+                <p>Dokumen akan ditampilkan di sini</p>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Tutup
+            </button>
+            <button type="button" class="btn btn-outline-primary">
+              <i class="fas fa-download me-2"></i>Download
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-bs-dismiss="modal"
+              data-bs-toggle="modal"
+              data-bs-target="#signModal"
+            >
+              <i class="fas fa-signature me-2"></i>Tanda Tangan
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Digital Signature Modal -->
+    <div class="modal fade" id="signModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              Tanda Tangan Digital - <span id="signDocTitle">SRT-015-2024</span>
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <!-- Document Info -->
+            <div class="card bg-light mb-4">
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <strong>Jenis Surat:</strong>
+                    <span id="signDocType">Surat Keterangan Domisili</span>
+                  </div>
+                  <div class="col-md-6">
+                    <strong>Pemohon:</strong>
+                    <span id="signDocApplicant">Maya Sari</span>
+                  </div>
+                  <div class="col-md-6">
+                    <strong>NIK:</strong> 3201234567890126
+                  </div>
+                  <div class="col-md-6">
+                    <strong>Tanggal:</strong> <span id="currentDate"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Signature Area -->
+            <h6 class="mb-3">Area Tanda Tangan Digital</h6>
+            <div class="text-center mb-3">
+              <canvas
+                id="signatureCanvas"
+                class="signature-canvas"
+                width="600"
+                height="200"
+              ></canvas>
+            </div>
+
+            <div class="d-flex justify-content-center gap-2 mb-4">
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm"
+                onclick="clearSignature()"
+              >
+                <i class="fas fa-eraser me-1"></i>Hapus
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-primary btn-sm"
+                onclick="loadSavedSignature()"
+              >
+                <i class="fas fa-upload me-1"></i>Gunakan Tanda Tangan Tersimpan
+              </button>
+            </div>
+
+            <!-- Verification -->
+            <div class="card border-warning">
+              <div class="card-body">
+                <h6 class="text-warning">
+                  <i class="fas fa-exclamation-triangle me-2"></i>Verifikasi
+                  Tanda Tangan
+                </h6>
+                <div class="form-check mb-2">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="verifyDocument"
+                  />
+                  <label class="form-check-label" for="verifyDocument">
+                    Saya telah memeriksa dan memverifikasi kelengkapan dokumen
+                  </label>
+                </div>
+                <div class="form-check mb-2">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="verifyApplicant"
+                  />
+                  <label class="form-check-label" for="verifyApplicant">
+                    Saya telah memverifikasi identitas pemohon
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="verifyAuthority"
+                  />
+                  <label class="form-check-label" for="verifyAuthority">
+                    Saya memiliki wewenang untuk menandatangani dokumen ini
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- PIN Verification -->
+            <div class="mt-3">
+              <label class="form-label">PIN Tanda Tangan Digital</label>
+              <input
+                type="password"
+                class="form-control"
+                id="signaturePIN"
+                placeholder="Masukkan PIN tanda tangan digital"
+              />
+              <small class="text-muted"
+                >PIN diperlukan untuk keamanan tanda tangan digital</small
+              >
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Batal
+            </button>
+            <button
+              type="button"
+              class="btn btn-danger me-2"
+              onclick="rejectDocument()"
+            >
+              <i class="fas fa-times me-1"></i>Tolak
+            </button>
+            <button
+              type="button"
+              class="btn btn-success"
+              id="finalSignBtn"
+              disabled
+              onclick="finalizeSignature()"
+            >
+              <i class="fas fa-signature me-1"></i>Tanda Tangan & Setujui
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Set current date
+      document.getElementById("currentDate").textContent =
+        new Date().toLocaleDateString("id-ID");
+
+      // Signature canvas setup
+      const canvas = document.getElementById("signatureCanvas");
+      const ctx = canvas.getContext("2d");
+      let isDrawing = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      function startDrawing(e) {
+        isDrawing = true;
+        [lastX, lastY] = getMousePos(e);
+      }
+
+      function draw(e) {
+        if (!isDrawing) return;
+
+        const [currentX, currentY] = getMousePos(e);
+
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(currentX, currentY);
+        ctx.strokeStyle = "#000";
+        ctx.lineWidth = 2;
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        [lastX, lastY] = [currentX, currentY];
+      }
+
+      function stopDrawing() {
+        isDrawing = false;
+      }
+
+      function getMousePos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return [e.clientX - rect.left, e.clientY - rect.top];
+      }
+
+      // Mouse events
+      canvas.addEventListener("mousedown", startDrawing);
+      canvas.addEventListener("mousemove", draw);
+      canvas.addEventListener("mouseup", stopDrawing);
+      canvas.addEventListener("mouseout", stopDrawing);
+
+      // Touch events for mobile
+      canvas.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        const mouseEvent = new MouseEvent("mousedown", {
+          clientX: touch.clientX,
+          clientY: touch.clientY,
+        });
+        canvas.dispatchEvent(mouseEvent);
+      });
+
+      canvas.addEventListener("touchmove", (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        const mouseEvent = new MouseEvent("mousemove", {
+          clientX: touch.clientX,
+          clientY: touch.clientY,
+        });
+        canvas.dispatchEvent(mouseEvent);
+      });
+
+      canvas.addEventListener("touchend", (e) => {
+        e.preventDefault();
+        const mouseEvent = new MouseEvent("mouseup", {});
+        canvas.dispatchEvent(mouseEvent);
+      });
+
+      function clearSignature() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        checkSignatureComplete();
+      }
+
+      function loadSavedSignature() {
+        // Simulate loading saved signature
+        alert("Tanda tangan tersimpan telah dimuat");
+        checkSignatureComplete();
+      }
+
+      function checkSignatureComplete() {
+        const verifyDoc = document.getElementById("verifyDocument").checked;
+        const verifyApp = document.getElementById("verifyApplicant").checked;
+        const verifyAuth = document.getElementById("verifyAuthority").checked;
+        const pin = document.getElementById("signaturePIN").value;
+
+        const finalSignBtn = document.getElementById("finalSignBtn");
+        finalSignBtn.disabled = !(
+          verifyDoc &&
+          verifyApp &&
+          verifyAuth &&
+          pin.length >= 4
+        );
+      }
+
+      // Add event listeners for verification checkboxes and PIN
+      document
+        .getElementById("verifyDocument")
+        .addEventListener("change", checkSignatureComplete);
+      document
+        .getElementById("verifyApplicant")
+        .addEventListener("change", checkSignatureComplete);
+      document
+        .getElementById("verifyAuthority")
+        .addEventListener("change", checkSignatureComplete);
+      document
+        .getElementById("signaturePIN")
+        .addEventListener("input", checkSignatureComplete);
+
+      function prepareSign(docNumber, applicant, docType) {
+        document.getElementById("signDocTitle").textContent = docNumber;
+        document.getElementById("signDocType").textContent = docType;
+        document.getElementById("signDocApplicant").textContent = applicant;
+        clearSignature();
+      }
+
+      function loadDocument(docNumber) {
+        document.getElementById("previewTitle").textContent = docNumber;
+      }
+
+      function finalizeSignature() {
+        // Simulate signature process
+        const docNumber = document.getElementById("signDocTitle").textContent;
+
+        // Close modal
+        const modal = bootstrap.Modal.getInstance(
+          document.getElementById("signModal")
+        );
+        modal.hide();
+
+        // Show success message
+        alert(`Dokumen ${docNumber} berhasil ditandatangani!`);
+
+        // Refresh page or update UI
+        setTimeout(() => {
+          location.reload();
+        }, 1000);
+      }
+
+      function rejectDocument() {
+        const docNumber = document.getElementById("signDocTitle").textContent;
+        const reason = prompt("Alasan penolakan:");
+
+        if (reason) {
+          alert(`Dokumen ${docNumber} ditolak dengan alasan: ${reason}`);
+
+          // Close modal
+          const modal = bootstrap.Modal.getInstance(
+            document.getElementById("signModal")
+          );
+          modal.hide();
+
+          // Refresh page
+          setTimeout(() => {
+            location.reload();
+          }, 1000);
+        }
+      }
+
+      function refreshDocuments() {
+        alert("Memperbarui daftar dokumen...");
+        location.reload();
+      }
+
+      function batchSign() {
+        const confirmed = confirm(
+          "Apakah Anda yakin ingin melakukan tanda tangan massal untuk semua dokumen yang siap?"
+        );
+        if (confirmed) {
+          alert("Tanda tangan massal sedang diproses...");
+        }
+      }
+    </script>
+  </body>
+</html>

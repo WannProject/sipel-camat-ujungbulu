@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <!-- icon link -->
+    <link
+      rel="shortcut icon"
+      href="../assets/icons/favicon.ico"
+      type="image/x-icon"
+    />
+    <title>SIPEL Camat — Sistem Informasi Pelayanan Kantor Camat</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top"
+    >
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <img
+            src="assets/img/logo.png"
+            alt="Logo Sipel Camat"
+            class="navbar-logo me-2"
+          />
+          <span class="fw-bold">SIPEL - Camat Ujung Bulu</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#beranda">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#layanan">Layanan</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#kontak">Kontak</a>
+            </li>
+            <li class="nav-item ms-2">
+              <a class="btn btn-primary" href="login.html">Masuk</a>
+            </li>
+            <li class="nav-item ms-2">
+              <a class="btn btn-outline-primary" href="register.html">Daftar</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white" id="beranda">
+      <div class="container">
+        <div class="row align-items-center gy-4 gy-lg-0">
+          <div class="col-lg-6">
+            <h1 class="hero-title fw-bold mb-4">
+              Sistem Informasi Pelayanan Kantor Camat
+            </h1>
+            <p class="hero-subtitle lead mb-4">
+              Platform digital untuk mempermudah pengajuan dan pengelolaan
+              berbagai layanan administrasi kecamatan (surat menyurat) secara
+              online. Melayani dengan cepat, akurat, dan transparan.
+            </p>
+            <div class="hero-cta d-flex gap-3 flex-wrap align-items-center">
+              <a href="register.html" class="btn btn-light btn-lg px-4">
+                <i class="fas fa-user-plus me-2"></i>Daftar Sekarang
+              </a>
+              <a href="#layanan" class="btn btn-outline-light btn-lg px-4">
+                <i class="fas fa-info-circle me-2"></i>Pelajari Lebih Lanjut
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-6 text-center">
+            <img
+              src="assets/img/hero.png"
+              alt="Ilustrasi SIPEL Camat"
+              class="hero-illustration img-fluid"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <div class="row text-center">
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <i class="fas fa-users text-primary display-4 mb-3"></i>
+                <h3 class="fw-bold text-primary">12,456</h3>
+                <p class="text-muted mb-0">Warga Terdaftar</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <i class="fas fa-file-alt text-success display-4 mb-3"></i>
+                <h3 class="fw-bold text-success">8,923</h3>
+                <p class="text-muted mb-0">Surat Selesai</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <i class="fas fa-clock text-warning display-4 mb-3"></i>
+                <h3 class="fw-bold text-warning">2.5</h3>
+                <p class="text-muted mb-0">Hari Rata-rata</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <i class="fas fa-star text-info display-4 mb-3"></i>
+                <h3 class="fw-bold text-info">4.8/5</h3>
+                <p class="text-muted mb-0">Rating Kepuasan</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-5" id="layanan">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 text-center mb-5">
+            <h2 class="display-5 fw-bold">Layanan Kami</h2>
+            <p class="lead text-muted">
+              Berbagai layanan surat menyurat yang dapat Anda akses secara
+              digital
+            </p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-6 col-md-6">
+            <div class="card service-card shadow-sm h-100">
+              <div class="card-body text-center p-4">
+                <i class="fas fa-handshake text-primary display-4 mb-3"></i>
+                <h5 class="card-title">Rekomendasi Kegiatan</h5>
+                <p class="card-text text-muted">
+                  Permohonan surat rekomendasi untuk pelaksanaan kegiatan resmi, sosial, atau kemasyarakatan.
+                </p>
+                <div class="mt-auto">
+                  <small class="text-success"><i class="fas fa-check-circle me-1"></i>Online</small>
+                  <small class="text-muted ms-2">2-3 Hari</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 col-md-6">
+            <div class="card service-card shadow-sm h-100">
+              <div class="card-body text-center p-4">
+                <i class="fas fa-heart text-danger display-4 mb-3"></i>
+                <h5 class="card-title">Dispensasi Nikah</h5>
+                <p class="card-text text-muted">
+                  Permohonan surat dispensasi nikah untuk keperluan pernikahan di luar ketentuan waktu atau syarat tertentu.
+                </p>
+                <div class="mt-auto">
+                  <small class="text-success"><i class="fas fa-check-circle me-1"></i>Online</small>
+                  <small class="text-muted ms-2">2-3 Hari</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service Details -->
+        <div class="row mt-5">
+          <div class="col-lg-12">
+            <h3 class="text-center mb-4">Detail Layanan Tersedia</h3>
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead class="table-primary">
+                  <tr>
+                    <th>Jenis Layanan</th>
+                    <th>Persyaratan</th>
+                    <th>Waktu Proses</th>
+                    <th>Biaya</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Surat Permohonan Rekomendasi Kegiatan</strong></td>
+                    <td>
+                      Surat Permohonan, Proposal Kegiatan, KTP Penanggung Jawab, Surat Pengantar RT/RW (jika diperlukan)
+                    </td>
+                    <td>2-3 Hari Kerja</td>
+                    <td class="text-success"><strong>GRATIS</strong></td>
+                    <td><span class="badge bg-success">Tersedia</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Surat Dispensasi Nikah</strong></td>
+                    <td>
+                      Surat Permohonan, KTP & KK Calon Pengantin, Surat Pengantar RT/RW, Surat Keterangan dari KUA (jika ada)
+                    </td>
+                    <td>2-3 Hari Kerja</td>
+                    <td class="text-success"><strong>GRATIS</strong></td>
+                    <td><span class="badge bg-success">Tersedia</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 text-center mb-5">
+            <h2 class="display-5 fw-bold">Cara Menggunakan SIPEL Camat</h2>
+            <p class="lead text-muted">
+              Proses pengajuan surat menjadi mudah dengan 4 langkah sederhana
+            </p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="text-center">
+              <div
+                class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                style="width: 80px; height: 80px"
+              >
+                <i class="fas fa-user-plus fa-2x"></i>
+              </div>
+              <h5 class="fw-bold">1. Daftar Akun</h5>
+              <p class="text-muted">
+                Buat akun dengan NIK dan data diri yang valid
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="text-center">
+              <div
+                class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                style="width: 80px; height: 80px"
+              >
+                <i class="fas fa-file-upload fa-2x"></i>
+              </div>
+              <h5 class="fw-bold">2. Upload Dokumen</h5>
+              <p class="text-muted">
+                Unggah persyaratan sesuai jenis surat yang dibutuhkan
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="text-center">
+              <div
+                class="bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                style="width: 80px; height: 80px"
+              >
+                <i class="fas fa-clock fa-2x"></i>
+              </div>
+              <h5 class="fw-bold">3. Tunggu Proses</h5>
+              <p class="text-muted">
+                Pantau status permohonan melalui dashboard
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="text-center">
+              <div
+                class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                style="width: 80px; height: 80px"
+              >
+                <i class="fas fa-download fa-2x"></i>
+              </div>
+              <h5 class="fw-bold">4. Download Surat</h5>
+              <p class="text-muted">
+                Unduh surat yang telah selesai atau ambil di kantor
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Operating Hours Section -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6">
+            <h3 class="fw-bold mb-4">Jam Pelayanan</h3>
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-6">
+                    <h6 class="text-primary">
+                      <i class="fas fa-calendar-day me-2"></i>Senin - Kamis
+                    </h6>
+                    <p class="mb-0">08:00 - 15:30 WIB</p>
+                  </div>
+                  <div class="col-6">
+                    <h6 class="text-primary">
+                      <i class="fas fa-calendar-day me-2"></i>Jumat
+                    </h6>
+                    <p class="mb-0">08:00 - 11:30 WIB</p>
+                  </div>
+                </div>
+                <hr />
+                <div class="text-center">
+                  <h6 class="text-success">
+                    <i class="fas fa-globe me-2"></i>Layanan Online
+                  </h6>
+                  <p class="mb-0 text-muted">24 Jam / 7 Hari</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <h3 class="fw-bold mb-4">Informasi Penting</h3>
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="alert alert-info">
+                  <i class="fas fa-info-circle me-2"></i>
+                  <strong>Libur Nasional:</strong> Pelayanan tatap muka ditutup,
+                  layanan online tetap berjalan
+                </div>
+                <div class="alert alert-warning">
+                  <i class="fas fa-exclamation-triangle me-2"></i>
+                  <strong>Dokumen Asli:</strong> Tetap diperlukan untuk
+                  verifikasi di kantor
+                </div>
+                <div class="alert alert-success">
+                  <i class="fas fa-check-circle me-2"></i>
+                  <strong>Gratis:</strong> Sebagian besar layanan tidak
+                  dikenakan biaya
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 text-center mb-5">
+            <h2 class="display-5 fw-bold">Pertanyaan yang Sering Diajukan</h2>
+            <p class="lead text-muted">
+              Temukan jawaban untuk pertanyaan umum seputar layanan SIPEL Camat
+            </p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-lg-8 mx-auto">
+            <div class="accordion" id="faqAccordion">
+              <div class="accordion-item border-0 shadow-sm mb-3">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq1"
+                  >
+                    <i class="fas fa-question-circle text-primary me-3"></i>
+                    Bagaimana cara mendaftar di SIPEL?
+                  </button>
+                </h2>
+                <div
+                  id="faq1"
+                  class="accordion-collapse collapse show"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div class="accordion-body">
+                    Anda dapat mendaftar dengan mengklik tombol "Daftar" di
+                    pojok kanan atas, kemudian isi form pendaftaran dengan NIK
+                    dan data diri yang valid. Setelah itu, verifikasi email Anda
+                    untuk mengaktifkan akun.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item border-0 shadow-sm mb-3">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq2"
+                  >
+                    <i class="fas fa-question-circle text-primary me-3"></i>
+                    Berapa lama proses pengajuan surat?
+                  </button>
+                </h2>
+                <div
+                  id="faq2"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div class="accordion-body">
+                    Waktu proses bervariasi tergantung jenis surat. Surat
+                    keterangan domisili membutuhkan 1-2 hari kerja, surat
+                    keterangan usaha 2-3 hari kerja, dan surat izin keramaian
+                    3-5 hari kerja. Status dapat dipantau melalui dashboard.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item border-0 shadow-sm mb-3">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq3"
+                  >
+                    <i class="fas fa-question-circle text-primary me-3"></i>
+                    Apakah ada biaya untuk mengurus surat?
+                  </button>
+                </h2>
+                <div
+                  id="faq3"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div class="accordion-body">
+                    Sebagian besar layanan seperti surat keterangan domisili,
+                    usaha, dan tidak mampu adalah GRATIS. Hanya beberapa layanan
+                    seperti surat izin keramaian (Rp 50.000) dan legalisasi
+                    dokumen (Rp 5.000/lembar) yang dikenakan biaya.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item border-0 shadow-sm mb-3">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq4"
+                  >
+                    <i class="fas fa-question-circle text-primary me-3"></i>
+                    Bagaimana cara mengambil surat yang sudah selesai?
+                  </button>
+                </h2>
+                <div
+                  id="faq4"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div class="accordion-body">
+                    Surat dapat diunduh langsung melalui dashboard SIPEL Camat
+                    dalam format PDF. Untuk surat yang memerlukan cap basah,
+                    Anda perlu mengambil langsung di kantor kecamatan dengan
+                    membawa KTP asli dan nomor permohonan.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item border-0 shadow-sm mb-3">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq5"
+                  >
+                    <i class="fas fa-question-circle text-primary me-3"></i>
+                    Apa yang harus dilakukan jika dokumen ditolak?
+                  </button>
+                </h2>
+                <div
+                  id="faq5"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div class="accordion-body">
+                    Jika dokumen ditolak, Anda akan menerima notifikasi melalui
+                    email dan dashboard dengan keterangan alasan penolakan. Anda
+                    dapat memperbaiki dokumen sesuai catatan dan mengajukan
+                    ulang tanpa perlu membuat permohonan baru.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 text-center mb-5">
+            <h2 class="display-5 fw-bold">Testimoni Masyarakat</h2>
+            <p class="lead text-muted">
+              Apa kata mereka yang telah menggunakan layanan SIPEL Camat di
+              Kantor Camat
+            </p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body text-center p-4">
+                <img
+                  src="https://via.placeholder.com/80x80"
+                  class="rounded-circle mb-3"
+                  alt="User"
+                />
+                <div class="mb-3">
+                  <i class="fas fa-star text-warning"></i>
+                  <i class="fas fa-star text-warning"></i>
+                  <i class="fas fa-star text-warning"></i>
+                  <i class="fas fa-star text-warning"></i>
+                  <i class="fas fa-star text-warning"></i>
+                </div>
+                <p class="text-muted mb-3">
+                  "Sangat membantu! Tidak perlu antri lama di kantor. Surat
+                  domisili saya selesai hanya dalam 1 hari. Prosesnya juga
+                  transparan bisa dipantau terus."
+                </p>
+                <h6 class="fw-bold">Sari Dewi</h6>
+                <small class="text-muted">Warga Kelurahan Setempat</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body text-center p-4">
+                <img
+                  src="https://via.placeholder.com/80x80"
+                  class="rounded-circle mb-3"
+                  alt="User"
+                />
+                <div class="mb-3">
+                  <i class="fas fa-star text-warning"></i>
+                  <i class="fas fa-star text-warning"></i>
+                  <i class="fas fa-star text-warning"></i>
+                  <i class="fas fa-star text-warning"></i>
+                  <i class="fas fa-star text-warning"></i>
+                </div>
+                <p class="text-muted mb-3">
+                  "Sebagai pelaku UMKM, SIPEL sangat memudahkan untuk mengurus
+                  surat keterangan usaha. Gratis lagi! Terima kasih untuk
+                  inovasi ini."
+                </p>
+                <h6 class="fw-bold">Budi Santoso</h6>
+                <small class="text-muted">Pengusaha UMKM</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body text-center p-4">
+                <img
+                  src="https://via.placeholder.com/80x80"
+                  class="rounded-circle mb-3"
+                  alt="User"
+                />
+                <div class="mb-3">
+                  <i class="fas fa-star text-warning"></i>
+                  <i class="fas fa-star text-warning"></i>
+                  <i class="fas fa-star text-warning"></i>
+                  <i class="fas fa-star text-warning"></i>
+                  <i class="fas fa-star text-muted"></i>
+                </div>
+                <p class="text-muted mb-3">
+                  "Fitur notifikasi via email sangat membantu. Saya langsung tau
+                  kalau surat sudah selesai. Pelayanannya juga ramah dan
+                  responsif."
+                </p>
+                <h6 class="fw-bold">Ahmad Maulana</h6>
+                <small class="text-muted">Mahasiswa</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-5 contact-section" id="kontak">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 text-center mb-5">
+            <h2 class="display-5 fw-bold">Hubungi Kami</h2>
+            <p class="lead text-muted">
+              Kami siap membantu Anda dengan pelayanan terbaik
+            </p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body text-center p-4">
+                <i
+                  class="fas fa-map-marker-alt text-primary display-4 mb-3"
+                ></i>
+                <h5 class="card-title">Alamat</h5>
+                <p class="text-muted">
+                  Terang-Terang, Kec. Ujung Bulu, <br />Kabupaten Bulukumba,
+                  Sulawesi Selatan<br />Indonesia
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body text-center p-4">
+                <i class="fas fa-phone text-success display-4 mb-3"></i>
+                <h5 class="card-title">Telepon</h5>
+                <p class="text-muted">
+                  Kantor: (0770) 21588800<br />Fax: (0770) 21588801<br />WhatsApp:
+                  0812-3456-7890
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body text-center p-4">
+                <i class="fas fa-envelope text-warning display-4 mb-3"></i>
+                <h5 class="card-title">Email</h5>
+                <p class="text-muted">
+                  info@kecamatan.go.id<br />pelayanan@kecamatan.go.id<br />admin@kecamatan.go.id
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <h5><img class="navbar-logo me-2" src="../assets/img/logo.png" alt="Logo"></i>SIPEL Camat Ujungbulu</h5>
+            <p class="text-light mb-3">
+              Sistem Informasi Pelayanan Kantor Camat Ujungbulu— Melayani dengan
+              Hati, Inovasi untuk Kemudahan Masyarakat
+            </p>
+            <div class="d-flex gap-3">
+              <a href="#" class="text-light"
+                ><i class="fab fa-facebook fa-lg"></i
+              ></a>
+              <a href="#" class="text-light"
+                ><i class="fab fa-twitter fa-lg"></i
+              ></a>
+              <a href="#" class="text-light"
+                ><i class="fab fa-instagram fa-lg"></i
+              ></a>
+              <a href="#" class="text-light"
+                ><i class="fab fa-youtube fa-lg"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-lg-2">
+            <h6 class="text-primary mb-3">Layanan</h6>
+            <ul class="list-unstyled">
+              <li>
+                <a href="#" class="text-light text-decoration-none"
+                  >Surat Keterangan</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-light text-decoration-none"
+                  >Legalisasi</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-light text-decoration-none"
+                  >Perizinan</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-light text-decoration-none"
+                  >Layanan Publik</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-2">
+            <h6 class="text-primary mb-3">Bantuan</h6>
+            <ul class="list-unstyled">
+              <li>
+                <a href="#" class="text-light text-decoration-none">Panduan</a>
+              </li>
+              <li>
+                <a href="#" class="text-light text-decoration-none">FAQ</a>
+              </li>
+              <li>
+                <a href="#" class="text-light text-decoration-none">Tutorial</a>
+              </li>
+              <li>
+                <a href="#" class="text-light text-decoration-none">Kontak</a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h6 class="text-primary mb-3">Informasi Kontak</h6>
+            <div class="mb-2">
+              <i class="fas fa-map-marker-alt me-2"></i>
+              <small
+                >C5VX+GQJ, Terang-Terang, Kec. Ujung Bulu, Kabupaten Bulukumba,
+                Sulawesi Selatan</small
+              >
+            </div>
+            <div class="mb-2">
+              <i class="fas fa-phone me-2"></i>
+              <small>(0770) 21588800</small>
+            </div>
+            <div class="mb-2">
+              <i class="fas fa-envelope me-2"></i>
+              <small>info@kecamatan.go.id</small>
+            </div>
+            <div class="mb-2">
+              <i class="fas fa-clock me-2"></i>
+              <small>Senin-Kamis: 08:00-15:30, Jumat: 08:00-11:30</small>
+            </div>
+          </div>
+        </div>
+        <hr class="my-4 opacity-25" />
+        <div class="row">
+          <div class="col-lg-6">
+            <p class="mb-0 text-light small">
+              &copy; 2025 Kecamatan Ujung Bulu. Hak Cipta Dilindungi
+              Undang-undang.
+            </p>
+          </div>
+          <div class="col-lg-6 text-lg-end">
+            <p class="mb-0 text-light small">
+              Dikembangkan dengan ❤️ untuk melayani masyarakat
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

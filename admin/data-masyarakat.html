@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- icon link -->
+    <link
+      rel="shortcut icon"
+      href="../assets/icons/favicon.ico"
+      type="image/x-icon"
+    />
+    <title>Data Masyarakat - Admin SIPEL</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-2 col-md-3 sidebar p-0">
+          <!-- Brand -->
+          <div class="p-3">
+            <div class="sidebar-brand">
+              <img
+                src="../assets/img/logo.png"
+                alt="Logo SIPEL Camat"
+                class="brand-logo"
+              />
+              <div class="brand-text">
+                <div class="brand-title">SIPEL Camat</div>
+                <span>Ujung Bulu</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- list sidebar -->
+          <nav class="nav flex-column">
+            <a class="nav-link" href="dashboard.html"
+              ><i class="fas fa-home me-2"></i>Dashboard</a
+            >
+            <a class="nav-link" href="verifikasi-user.html"
+              ><i class="fas fa-user-check me-2"></i>Verifikasi User</a
+            >
+            <a class="nav-link active" href="data-masyarakat.html"
+              ><i class="fas fa-users me-2"></i>Data Masyarakat</a
+            >
+            <a class="nav-link" href="manajemen-user.html"
+              ><i class="fas fa-user-gear me-2"></i>Manajemen User</a
+            >
+            <a class="nav-link" href="proses-surat.html"
+              ><i class="fas fa-file-alt me-2"></i>Proses Surat</a
+            >
+            <a class="nav-link" href="laporan.html"
+              ><i class="fas fa-chart-line me-2"></i>Laporan</a
+            >
+            <a class="nav-link" href="pesan.html"
+              ><i class="fas fa-envelope me-2"></i>Pesan</a
+            >
+            <hr class="my-3 opacity-50" />
+            <a class="nav-link" href="../login.html"
+              ><i class="fas fa-sign-out-alt me-2"></i>Keluar</a
+            >
+          </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-10 col-md-9">
+          <!-- Top Navbar -->
+          <div class="top-navbar">
+            <div class="navbar-brand d-flex align-items-center">
+              <img
+                src="../assets/img/logo.png"
+                alt="Logo SIPEL Camat"
+                class="navbar-logo-sm me-2"
+              />
+              Dashboard Administrator
+            </div>
+            <div class="profile-dropdown">
+              <button
+                class="profile-dropdown-toggle"
+                onclick="toggleProfileDropdown()"
+              >
+                <img src="../assets/img/profil.jpg" alt="Profile" />
+                <div class="profile-info">
+                  <span class="profile-name">Muh Izhat</span>
+                  <span class="profile-role">Administrator</span>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="profile-dropdown-menu">
+                <a href="profil.html" class="profile-dropdown-item">
+                  <i class="fas fa-user"></i>
+                  <span>Profil Saya</span>
+                </a>
+                <div class="profile-dropdown-divider"></div>
+                <a href="../login.html" class="profile-dropdown-item">
+                  <i class="fas fa-sign-out-alt"></i>
+                  <span>Keluar</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="p-4">
+            <!-- Header -->
+            <div class="mb-4">
+              <h2 class="fw-bold">Data Masyarakat — Ujung Bulu</h2>
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item">
+                    <a href="dashboard.html">Dashboard</a>
+                  </li>
+                  <li class="breadcrumb-item active">Data Masyarakat</li>
+                </ol>
+              </nav>
+            </div>
+
+            <!-- Summary Stats -->
+            <div class="row g-3 mb-4">
+              <div class="col-12 col-md-4">
+                <div class="card border-0 shadow-sm">
+                  <div
+                    class="card-body d-flex align-items-center justify-content-between"
+                  >
+                    <div>
+                      <div class="text-muted small">Total Data Masyarakat</div>
+                      <div class="h4 mb-0">245</div>
+                    </div>
+                    <i class="fas fa-users text-primary opacity-75 fa-lg"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <div class="card border-0 shadow-sm">
+                  <div
+                    class="card-body d-flex align-items-center justify-content-between"
+                  >
+                    <div>
+                      <div class="text-muted small">Aktif</div>
+                      <div class="h4 mb-0">230</div>
+                    </div>
+                    <i
+                      class="fas fa-user-check text-success opacity-75 fa-lg"
+                    ></i>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <div class="card border-0 shadow-sm">
+                  <div
+                    class="card-body d-flex align-items-center justify-content-between"
+                  >
+                    <div>
+                      <div class="text-muted small">Non-aktif</div>
+                      <div class="h4 mb-0">15</div>
+                    </div>
+                    <i
+                      class="fas fa-user-slash text-warning opacity-75 fa-lg"
+                    ></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter dan Pencarian -->
+            <div class="card table-card mb-4">
+              <div class="card-body">
+                <form class="row g-3 align-items-end" role="search">
+                  <div class="col-12 col-lg-4">
+                    <label class="form-label mb-1">Kata kunci</label>
+                    <div class="input-group">
+                      <span class="input-group-text bg-white">
+                        <i class="fas fa-search text-muted"></i>
+                      </span>
+                      <input
+                        type="text"
+                        class="form-control"
+                        placeholder="Nama, NIK, atau Email"
+                        aria-label="Pencarian data masyarakat"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-6 col-lg-3">
+                    <label class="form-label mb-1">Status</label>
+                    <select class="form-select" aria-label="Filter status">
+                      <option value="">Semua Status</option>
+                      <option value="aktif">Aktif</option>
+                      <option value="nonaktif">Non-aktif</option>
+                    </select>
+                  </div>
+                  <div class="col-6 col-lg-3">
+                    <label class="form-label mb-1">Kelurahan</label>
+                    <select
+                      class="form-select"
+                      aria-label="Filter kelurahan"
+                      id="filterKelurahan"
+                    >
+                      <option value="">Semua</option>
+                      <option value="merdeka">Kel. Merdeka</option>
+                      <option value="kenanga">Kel. Kenanga</option>
+                      <option value="mawar">Kel. Mawar</option>
+                      <option value="melati">Kel. Melati</option>
+                    </select>
+                  </div>
+                  <div
+                    class="col-4 col-lg-2 d-flex gap-2 justify-content-lg-end"
+                  >
+                    <button
+                      class="btn btn-light border flex-fill flex-lg-none"
+                      type="reset"
+                    >
+                      <i class="fas fa-rotate-left me-1"></i>Reset
+                    </button>
+                  </div>
+
+                  <div class="col-12 collapse" id="advancedFilters">
+                    <div class="row g-3 mt-1">
+                      <div class="col-6 col-md-3">
+                        <label class="form-label mb-1">Dari Tanggal</label>
+                        <input type="date" class="form-control" />
+                      </div>
+                      <div class="col-6 col-md-3">
+                        <label class="form-label mb-1">Sampai Tanggal</label>
+                        <input type="date" class="form-control" />
+                      </div>
+                      <div class="col-12 col-md-3">
+                        <label class="form-label mb-1">Urutkan</label>
+                        <select class="form-select" aria-label="Urutkan data">
+                          <option value="newest">Terbaru</option>
+                          <option value="oldest">Terlama</option>
+                          <option value="name">Nama (A-Z)</option>
+                        </select>
+                      </div>
+                      <div class="col-12 col-md-3 d-grid">
+                        <label class="form-label mb-1 opacity-0"
+                          >Terapkan</label
+                        >
+                        <button class="btn btn-primary" type="button">
+                          <i class="fas fa-filter me-1"></i>Terapkan
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="card table-card">
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead class="table-light">
+                      <tr>
+                        <th>No</th>
+                        <th>NIK</th>
+                        <th>Nama Lengkap</th>
+                        <th>Email</th>
+                        <th>No. Telepon</th>
+                        <th>Alamat</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td>3201234567890123</td>
+                        <td>Ahmad Rizki Pratama</td>
+                        <td>ahmad.rizki@email.com</td>
+                        <td>081234567890</td>
+                        <td>Jl. Merdeka No. 123, RT 01/02</td>
+                        <td><span class="badge bg-success">Aktif</span></td>
+                        <td>
+                          <button
+                            class="btn btn-sm btn-outline-primary action-btn me-1"
+                            data-action="edit"
+                            title="Edit"
+                          >
+                            <i class="fas fa-edit"></i>
+                          </button>
+                          <button
+                            class="btn btn-sm btn-outline-info action-btn me-1"
+                            data-action="detail"
+                            title="Detail"
+                          >
+                            <i class="fas fa-eye"></i>
+                          </button>
+                          <button
+                            class="btn btn-sm btn-outline-danger action-btn"
+                            data-action="delete"
+                            title="Hapus"
+                          >
+                            <i class="fas fa-trash"></i>
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>2</td>
+                        <td>3201234567890124</td>
+                        <td>Sari Indah Permata</td>
+                        <td>sari.indah@email.com</td>
+                        <td>081234567891</td>
+                        <td>Jl. Kenanga No. 45, RT 03/04</td>
+                        <td><span class="badge bg-success">Aktif</span></td>
+                        <td>
+                          <button
+                            class="btn btn-sm btn-outline-primary action-btn me-1"
+                            data-action="edit"
+                            title="Edit"
+                          >
+                            <i class="fas fa-edit"></i>
+                          </button>
+                          <button
+                            class="btn btn-sm btn-outline-info action-btn me-1"
+                            data-action="detail"
+                            title="Detail"
+                          >
+                            <i class="fas fa-eye"></i>
+                          </button>
+                          <button
+                            class="btn btn-sm btn-outline-danger action-btn"
+                            data-action="delete"
+                            title="Hapus"
+                          >
+                            <i class="fas fa-trash"></i>
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>3</td>
+                        <td>3201234567890125</td>
+                        <td>Budi Santoso</td>
+                        <td>budi.santoso@email.com</td>
+                        <td>081234567892</td>
+                        <td>Jl. Mawar No. 67, RT 05/06</td>
+                        <td><span class="badge bg-warning">Non-aktif</span></td>
+                        <td>
+                          <button
+                            class="btn btn-sm btn-outline-primary action-btn me-1"
+                            data-action="edit"
+                            title="Edit"
+                          >
+                            <i class="fas fa-edit"></i>
+                          </button>
+                          <button
+                            class="btn btn-sm btn-outline-info action-btn me-1"
+                            data-action="detail"
+                            title="Detail"
+                          >
+                            <i class="fas fa-eye"></i>
+                          </button>
+                          <button
+                            class="btn btn-sm btn-outline-danger action-btn"
+                            data-action="delete"
+                            title="Hapus"
+                          >
+                            <i class="fas fa-trash"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Pagination -->
+                <nav aria-label="Page navigation" class="mt-4">
+                  <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                      <a class="page-link" href="#" tabindex="-1">Previous</a>
+                    </li>
+                    <li class="page-item active">
+                      <a class="page-link" href="#">1</a>
+                    </li>
+                    <li class="page-item">
+                      <a class="page-link" href="#">2</a>
+                    </li>
+                    <li class="page-item">
+                      <a class="page-link" href="#">3</a>
+                    </li>
+                    <li class="page-item">
+                      <a class="page-link" href="#">Next</a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal fade" id="addUserModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Tambah Data Masyarakat</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">NIK *</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Masukkan NIK"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Nama Lengkap *</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Masukkan nama lengkap"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email *</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    placeholder="Masukkan email"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">No. Telepon *</label>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    placeholder="Masukkan no. telepon"
+                  />
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Alamat Lengkap *</label>
+                  <textarea
+                    class="form-control"
+                    rows="3"
+                    placeholder="Masukkan alamat lengkap"
+                  ></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Password *</label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    placeholder="Masukkan password"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Konfirmasi Password *</label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    placeholder="Konfirmasi password"
+                  />
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Batal
+            </button>
+            <button type="button" class="btn btn-primary">Simpan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal fade" id="detailUserModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content modal-modern">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold">
+              <i class="fas fa-user me-2"></i>Detail Masyarakat
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body pt-2">
+            <table class="table table-sm table-borderless mb-0 detail-table">
+              <tbody>
+                <tr>
+                  <th style="width: 160px">NIK</th>
+                  <td id="dNik"></td>
+                </tr>
+                <tr>
+                  <th>Nama Lengkap</th>
+                  <td id="dNama"></td>
+                </tr>
+                <tr>
+                  <th>Email</th>
+                  <td id="dEmail"></td>
+                </tr>
+                <tr>
+                  <th>No. Telepon</th>
+                  <td id="dTelepon"></td>
+                </tr>
+                <tr>
+                  <th>Alamat</th>
+                  <td id="dAlamat"></td>
+                </tr>
+                <tr>
+                  <th>Status</th>
+                  <td id="dStatus"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="modal-footer border-0 pt-0">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal fade" id="editUserModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content modal-modern">
+          <div class="modal-header border-0 pb-0">
+            <h5 class="modal-title fw-bold">
+              <i class="fas fa-edit me-2"></i>Edit Data Masyarakat
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body pt-2">
+            <form id="editUserForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">NIK *</label>
+                  <input type="text" class="form-control" id="eNik" readonly />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Nama Lengkap *</label>
+                  <input type="text" class="form-control" id="eNama" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email *</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="eEmail"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">No. Telepon *</label>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="eTelepon"
+                    required
+                  />
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Alamat *</label>
+                  <textarea
+                    class="form-control"
+                    rows="3"
+                    id="eAlamat"
+                    required
+                  ></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Status *</label>
+                  <select id="eStatus" class="form-select" required>
+                    <option value="Aktif">Aktif</option>
+                    <option value="Non-aktif">Non-aktif</option>
+                  </select>
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                  <div class="small text-muted">
+                    Perubahan akan langsung diterapkan pada tabel.
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer border-0 pt-0">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+              Batal
+            </button>
+            <button type="button" class="btn btn-primary" id="btnSaveEdit">
+              <i class="fas fa-save me-1"></i>Simpan Perubahan
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteUserModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content modal-modern">
+          <div class="modal-header border-0 bg-danger text-white">
+            <h5 class="modal-title">
+              <i class="fas fa-trash me-2"></i>Hapus Data
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p class="mb-2" id="deleteMessage"></p>
+            <small class="text-muted"
+              >Tindakan ini tidak dapat dibatalkan.</small
+            >
+          </div>
+          <div class="modal-footer border-0 pt-0">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+              Batal
+            </button>
+            <button type="button" class="btn btn-danger" id="btnConfirmDelete">
+              <i class="fas fa-trash me-1"></i>Hapus
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function toggleProfileDropdown() {
+        const dropdown = document.querySelector(".profile-dropdown");
+        dropdown.classList.toggle("show");
+      }
+
+      // Close dropdown when clicking outside
+      document.addEventListener("click", function (event) {
+        const dropdown = document.querySelector(".profile-dropdown");
+        const toggle = document.querySelector(".profile-dropdown-toggle");
+
+        if (!dropdown.contains(event.target)) {
+          dropdown.classList.remove("show");
+        }
+      });
+
+      // ===== Aksi Tabel Data Masyarakat =====
+      const tableBody = document.querySelector(".table tbody");
+      let currentRow = null; // referensi baris yang sedang diedit / dihapus
+
+      function getRowData(row) {
+        const cells = row.querySelectorAll("td");
+        return {
+          no: cells[0].textContent.trim(),
+          nik: cells[1].textContent.trim(),
+          nama: cells[2].textContent.trim(),
+          email: cells[3].textContent.trim(),
+          telepon: cells[4].textContent.trim(),
+          alamat: cells[5].textContent.trim(),
+          status: cells[6].innerText.trim(),
+        };
+      }
+
+      function openDetail(row) {
+        const d = getRowData(row);
+        document.getElementById("dNik").textContent = d.nik;
+        document.getElementById("dNama").textContent = d.nama;
+        document.getElementById("dEmail").textContent = d.email;
+        document.getElementById("dTelepon").textContent = d.telepon;
+        document.getElementById("dAlamat").textContent = d.alamat;
+        document.getElementById("dStatus").innerHTML = formatStatusBadge(
+          d.status
+        );
+        new bootstrap.Modal(document.getElementById("detailUserModal")).show();
+      }
+
+      function openEdit(row) {
+        currentRow = row;
+        const d = getRowData(row);
+        document.getElementById("eNik").value = d.nik;
+        document.getElementById("eNama").value = d.nama;
+        document.getElementById("eEmail").value = d.email;
+        document.getElementById("eTelepon").value = d.telepon;
+        document.getElementById("eAlamat").value = d.alamat;
+        document.getElementById("eStatus").value = d.status;
+        new bootstrap.Modal(document.getElementById("editUserModal")).show();
+      }
+
+      function openDelete(row) {
+        currentRow = row;
+        const d = getRowData(row);
+        document.getElementById(
+          "deleteMessage"
+        ).innerHTML = `Hapus data <strong>${d.nama}</strong> (NIK: ${d.nik})?`;
+        new bootstrap.Modal(document.getElementById("deleteUserModal")).show();
+      }
+
+      function formatStatusBadge(status) {
+        if (
+          status.toLowerCase().includes("aktif") &&
+          !status.toLowerCase().includes("non")
+        ) {
+          return '<span class="badge bg-success">Aktif</span>';
+        }
+        return '<span class="badge bg-warning">Non-aktif</span>';
+      }
+
+      // Event delegation untuk tombol aksi
+      tableBody.addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const row = btn.closest("tr");
+        const action = btn.getAttribute("data-action");
+        if (action === "detail") openDetail(row);
+        if (action === "edit") openEdit(row);
+        if (action === "delete") openDelete(row);
+      });
+
+      // Simpan perubahan edit
+      document
+        .getElementById("btnSaveEdit")
+        .addEventListener("click", function () {
+          if (!currentRow) return;
+          const nama = document.getElementById("eNama").value.trim();
+          const email = document.getElementById("eEmail").value.trim();
+          const telp = document.getElementById("eTelepon").value.trim();
+          const alamat = document.getElementById("eAlamat").value.trim();
+          const status = document.getElementById("eStatus").value;
+          if (!nama || !email || !telp || !alamat) {
+            alert("Lengkapi semua field wajib.");
+            return;
+          }
+          const cells = currentRow.querySelectorAll("td");
+          cells[2].textContent = nama;
+          cells[3].textContent = email;
+          cells[4].textContent = telp;
+          cells[5].textContent = alamat;
+          cells[6].innerHTML = formatStatusBadge(status);
+          bootstrap.Modal.getInstance(
+            document.getElementById("editUserModal")
+          ).hide();
+        });
+
+      // Konfirmasi hapus
+      document
+        .getElementById("btnConfirmDelete")
+        .addEventListener("click", function () {
+          if (!currentRow) return;
+          currentRow.remove();
+          reindexRows();
+          bootstrap.Modal.getInstance(
+            document.getElementById("deleteUserModal")
+          ).hide();
+        });
+
+      function reindexRows() {
+        tableBody.querySelectorAll("tr").forEach((tr, idx) => {
+          const first = tr.querySelector("td");
+          if (first) first.textContent = idx + 1;
+        });
+      }
+
+      // Filter Kelurahan/Desa (berdasarkan teks alamat sederhana)
+      const filterKel = document.getElementById("filterKelurahan");
+      if (filterKel) {
+        filterKel.addEventListener("change", () => {
+          const val = filterKel.value.trim().toLowerCase();
+          tableBody.querySelectorAll("tr").forEach((tr) => {
+            const alamatCell = tr.querySelectorAll("td")[5];
+            if (!alamatCell) return;
+            const alamat = alamatCell.textContent.toLowerCase();
+            if (!val) {
+              tr.classList.remove("d-none");
+            } else if (alamat.includes(val)) {
+              tr.classList.remove("d-none");
+            } else {
+              tr.classList.add("d-none");
+            }
+          });
+          reindexRows();
+        });
+      }
+    </script>
+  </body>
+</html>

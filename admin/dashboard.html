@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- icon link -->
+    <link
+      rel="shortcut icon"
+      href="../assets/icons/favicon.ico"
+      type="image/x-icon"
+    />
+    <title>Dashboard Admin - SIPEL</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-2 col-md-3 sidebar p-0">
+          <!-- Tombol Close Sidebar (hanya mobile) -->
+          <button
+            class="btn btn-light btn-close-sidebar d-lg-none"
+            id="closeSidebarBtn"
+            type="button"
+            aria-label="Tutup Sidebar"
+            style="display: none"
+          >
+            <span class="visually-hidden">Tutup Sidebar</span>
+            <i class="fas fa-times"></i>
+          </button>
+          <!-- Brand -->
+          <div class="p-3">
+            <div class="sidebar-brand">
+              <img
+                src="../assets/img/logo.png"
+                alt="Logo SIPEL Camat"
+                class="brand-logo"
+              />
+              <div class="brand-text">
+                <div class="brand-title">SIPEL Camat</div>
+                <span>Ujung Bulu</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- list sidebar -->
+          <nav class="nav flex-column">
+            <a class="nav-link active" href="dashboard.html"
+              ><i class="fas fa-home me-2"></i>Dashboard</a
+            >
+            <a class="nav-link" href="verifikasi-user.html"
+              ><i class="fas fa-user-check me-2"></i>Verifikasi User</a
+            >
+            <a class="nav-link" href="data-masyarakat.html"
+              ><i class="fas fa-users me-2"></i>Data Masyarakat</a
+            >
+            <a class="nav-link" href="manajemen-user.html"
+              ><i class="fas fa-user-gear me-2"></i>Manajemen User</a
+            >
+            <a class="nav-link" href="proses-surat.html"
+              ><i class="fas fa-file-alt me-2"></i>Proses Surat</a
+            >
+            <a class="nav-link" href="laporan.html"
+              ><i class="fas fa-chart-line me-2"></i>Laporan</a
+            >
+            <a class="nav-link" href="pesan.html"
+              ><i class="fas fa-envelope me-2"></i>Pesan</a
+            >
+            <hr class="my-3 opacity-50" />
+            <a class="nav-link" href="../login.html"
+              ><i class="fas fa-sign-out-alt me-2"></i>Keluar</a
+            >
+          </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-10 col-md-9">
+          <!-- Top Navbar -->
+          <div class="top-navbar">
+            <div class="navbar-brand d-flex align-items-center">
+              <button
+                class="btn btn-outline-primary d-lg-none me-2"
+                id="hamburgerBtn"
+                type="button"
+                aria-label="Toggle sidebar"
+              >
+                <i class="fas fa-bars fa-lg"></i>
+              </button>
+              <img
+                src="../assets/img/logo.png"
+                alt="Logo SIPEL Camat"
+                class="navbar-logo-sm me-2"
+              />
+              Dashboard Administrator
+            </div>
+            <div class="profile-dropdown">
+              <button
+                class="profile-dropdown-toggle"
+                onclick="toggleProfileDropdown()"
+              >
+                <img src="../assets/img/profil.jpg" alt="Profile" />
+                <div class="profile-info">
+                  <span class="profile-name">Muh. Izhat</span>
+                  <span class="profile-role">Administrator</span>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="profile-dropdown-menu">
+                <a href="profil.html" class="profile-dropdown-item">
+                  <i class="fas fa-user"></i>
+                  <span>Profil Saya</span>
+                </a>
+                <div class="profile-dropdown-divider"></div>
+                <a href="../login.html" class="profile-dropdown-item">
+                  <i class="fas fa-sign-out-alt"></i>
+                  <span>Keluar</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-2">
+            <!-- Stats Cards -->
+            <div class="row g-4">
+              <div class="col-lg-3 col-md-6">
+                <div
+                  class="card stats-card border-0 shadow-sm"
+                  style="border-left-color: #0d6efd !important"
+                >
+                  <div class="card-body">
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <div>
+                        <h3 class="fw-bold text-primary mb-1">24</h3>
+                        <small class="text-muted">Permohonan Baru</small>
+                      </div>
+                      <i
+                        class="fas fa-file-alt text-primary fa-2x opacity-75"
+                      ></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6">
+                <div
+                  class="card stats-card border-0 shadow-sm"
+                  style="border-left-color: #fd7e14 !important"
+                >
+                  <div class="card-body">
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <div>
+                        <h3 class="fw-bold text-warning mb-1">18</h3>
+                        <small class="text-muted">Dalam Proses</small>
+                      </div>
+                      <i class="fas fa-clock text-warning fa-2x opacity-75"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6">
+                <div
+                  class="card stats-card border-0 shadow-sm"
+                  style="border-left-color: #198754 !important"
+                >
+                  <div class="card-body">
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <div>
+                        <h3 class="fw-bold text-success mb-1">156</h3>
+                        <small class="text-muted">Selesai Bulan Ini</small>
+                      </div>
+                      <i
+                        class="fas fa-check-circle text-success fa-2x opacity-75"
+                      ></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6">
+                <div
+                  class="card stats-card border-0 shadow-sm"
+                  style="border-left-color: #dc3545 !important"
+                >
+                  <div class="card-body">
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <div>
+                        <h3 class="fw-bold text-danger mb-1">8</h3>
+                        <small class="text-muted"
+                          >User Menunggu Verifikasi</small
+                        >
+                      </div>
+                      <i
+                        class="fas fa-user-clock text-danger fa-2x opacity-75"
+                      ></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="row g-4">
+              <!-- aksi cepat -->
+              <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                      <i class="fas fa-bolt me-2 text-danger"></i>Aksi Cepat
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="row g-3">
+                      <div class="col-12 col-md-6">
+                        <a
+                          href="verifikasi-user.html"
+                          class="action-tile compact is-danger w-100"
+                        >
+                          <div class="action-icon">
+                            <i class="fas fa-user-check"></i>
+                          </div>
+                          <div class="action-content">
+                            <div class="action-title">Verifikasi User</div>
+                            <div class="action-meta">8 menunggu</div>
+                          </div>
+                        </a>
+                      </div>
+                      <div class="col-12 col-md-6">
+                        <a
+                          href="proses-surat.html"
+                          class="action-tile compact is-primary w-100"
+                        >
+                          <div class="action-icon">
+                            <i class="fas fa-file-signature"></i>
+                          </div>
+                          <div class="action-content">
+                            <div class="action-title">Proses Surat</div>
+                            <div class="action-meta">24 permohonan</div>
+                          </div>
+                        </a>
+                      </div>
+                      <div class="col-12 col-md-6">
+                        <a
+                          href="data-masyarakat.html"
+                          class="action-tile compact is-success w-100"
+                        >
+                          <div class="action-icon">
+                            <i class="fas fa-users"></i>
+                          </div>
+                          <div class="action-content">
+                            <div class="action-title">Data Masyarakat</div>
+                            <div class="action-meta">245 user</div>
+                          </div>
+                        </a>
+                      </div>
+                      <div class="col-12 col-md-6">
+                        <a
+                          href="pesan.html"
+                          class="action-tile compact is-info w-100"
+                        >
+                          <div class="action-icon">
+                            <i class="fas fa-envelope"></i>
+                          </div>
+                          <div class="action-content">
+                            <div class="action-title">Kirim Pesan</div>
+                            <div class="action-meta">Komunikasi</div>
+                          </div>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- perlu perhatian -->
+              <div class="col-lg-4">
+                <div class="card border-0 shadow-sm attention-card">
+                  <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">
+                      <i class="fas fa-exclamation-triangle me-2"></i>Perlu
+                      Perhatian
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="issue-item is-danger">
+                      <div class="issue-icon"><i class="fas fa-clock"></i></div>
+                      <div class="issue-text">
+                        5 permohonan melebihi waktu standar
+                      </div>
+                      <span class="issue-badge">5</span>
+                    </div>
+                    <div class="issue-item is-warning">
+                      <div class="issue-icon">
+                        <i class="fas fa-user-times"></i>
+                      </div>
+                      <div class="issue-text">
+                        8 user menunggu verifikasi > 3 hari
+                      </div>
+                      <span class="issue-badge">8</span>
+                    </div>
+                    <div class="issue-item is-info">
+                      <div class="issue-icon">
+                        <i class="fas fa-chart-line"></i>
+                      </div>
+                      <div class="issue-text">
+                        Peningkatan permohonan 25% bulan ini
+                      </div>
+                      <span class="issue-badge">+25%</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline-warning w-100 mt-2">
+                      Lihat Detail Laporan
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Charts and Activity -->
+            <div class="row g-4">
+              <!-- statistik permohonan -->
+              <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                      <i class="fas fa-chart-bar me-2"></i>Statistik Permohonan
+                      (30 Hari Terakhir)
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="chart-container">
+                      <!-- Placeholder for chart -->
+                      <div
+                        class="d-flex justify-content-center align-items-center h-100"
+                      >
+                        <div class="text-center">
+                          <i
+                            class="fas fa-chart-line fa-4x text-muted mb-3"
+                          ></i>
+                          <p class="text-muted">Grafik Statistik Permohonan</p>
+                          <div class="row text-center">
+                            <div class="col-3">
+                              <div class="bg-primary text-white p-3 rounded">
+                                <h6 class="mb-1">Minggu 1</h6>
+                                <h4>42</h4>
+                              </div>
+                            </div>
+                            <div class="col-3">
+                              <div class="bg-success text-white p-3 rounded">
+                                <h6 class="mb-1">Minggu 2</h6>
+                                <h4>58</h4>
+                              </div>
+                            </div>
+                            <div class="col-3">
+                              <div class="bg-warning text-white p-3 rounded">
+                                <h6 class="mb-1">Minggu 3</h6>
+                                <h4>73</h4>
+                              </div>
+                            </div>
+                            <div class="col-3">
+                              <div class="bg-danger text-white p-3 rounded">
+                                <h6 class="mb-1">Minggu 4</h6>
+                                <h4>91</h4>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- aktivitas terbaru -->
+              <div class="col-lg-4">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                      <i class="fas fa-history me-2 text-warning"></i
+                      ><span class="text-warning">Aktivitas Terbaru</span>
+                    </h5>
+                  </div>
+                  <div class="card-body p-0">
+                    <ul
+                      class="list-group list-group-flush"
+                      style="max-height: 400px; overflow-y: auto"
+                    >
+                      <li
+                        class="list-group-item d-flex align-items-start justify-content-between"
+                      >
+                        <div class="d-flex">
+                          <div class="me-3">
+                            <span
+                              class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary"
+                              style="width: 36px; height: 36px"
+                            >
+                              <i class="fas fa-file-alt"></i>
+                            </span>
+                          </div>
+                          <div>
+                            <h6 class="mb-1">Permohonan Baru</h6>
+                            <p class="text-muted small mb-0">
+                              Ahmad Maulana mengajukan Surat Keterangan Usaha
+                            </p>
+                          </div>
+                        </div>
+                        <small class="text-muted ms-3">5 menit yang lalu</small>
+                      </li>
+                      <li
+                        class="list-group-item d-flex align-items-start justify-content-between"
+                      >
+                        <div class="d-flex">
+                          <div class="me-3">
+                            <span
+                              class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success-subtle text-success"
+                              style="width: 36px; height: 36px"
+                            >
+                              <i class="fas fa-check"></i>
+                            </span>
+                          </div>
+                          <div>
+                            <h6 class="mb-1">Permohonan Disetujui</h6>
+                            <p class="text-muted small mb-0">
+                              Surat Domisili atas nama Sari Dewi telah disetujui
+                            </p>
+                          </div>
+                        </div>
+                        <small class="text-muted ms-3"
+                          >15 menit yang lalu</small
+                        >
+                      </li>
+                      <li
+                        class="list-group-item d-flex align-items-start justify-content-between"
+                      >
+                        <div class="d-flex">
+                          <div class="me-3">
+                            <span
+                              class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary"
+                              style="width: 36px; height: 36px"
+                            >
+                              <i class="fas fa-user-plus"></i>
+                            </span>
+                          </div>
+                          <div>
+                            <h6 class="mb-1">User Baru Mendaftar</h6>
+                            <p class="text-muted small mb-0">
+                              Budi Santoso mendaftar dan menunggu verifikasi
+                            </p>
+                          </div>
+                        </div>
+                        <small class="text-muted ms-3"
+                          >30 menit yang lalu</small
+                        >
+                      </li>
+                      <li
+                        class="list-group-item d-flex align-items-start justify-content-between"
+                      >
+                        <div class="d-flex">
+                          <div class="me-3">
+                            <span
+                              class="d-inline-flex align-items-center justify-content-center rounded-circle bg-danger-subtle text-danger"
+                              style="width: 36px; height: 36px"
+                            >
+                              <i class="fas fa-times-circle"></i>
+                            </span>
+                          </div>
+                          <div>
+                            <h6 class="mb-1">Permohonan Ditolak</h6>
+                            <p class="text-muted small mb-0">
+                              Surat Tidak Mampu - dokumen tidak lengkap
+                            </p>
+                          </div>
+                        </div>
+                        <small class="text-muted ms-3">1 jam yang lalu</small>
+                      </li>
+                      <li
+                        class="list-group-item d-flex align-items-start justify-content-between"
+                      >
+                        <div class="d-flex">
+                          <div class="me-3">
+                            <span
+                              class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success-subtle text-success"
+                              style="width: 36px; height: 36px"
+                            >
+                              <i class="fas fa-user-check"></i>
+                            </span>
+                          </div>
+                          <div>
+                            <h6 class="mb-1">User Diverifikasi</h6>
+                            <p class="text-muted small mb-0">
+                              Akun Rina Sari telah diverifikasi
+                            </p>
+                          </div>
+                        </div>
+                        <small class="text-muted ms-3">2 jam yang lalu</small>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Documents Table -->
+            <div class="card border-0 shadow-sm mt-4">
+              <div class="card-header bg-light">
+                <h5 class="mb-0">
+                  <i class="fas fa-list me-2"></i>Permohonan Terbaru
+                </h5>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Nomor Tiket</th>
+                        <th>Nama Pemohon</th>
+                        <th>Jenis Surat</th>
+                        <th>Tanggal Pengajuan</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>SIPEL-X1Y2Z3</code></td>
+                        <td>Ahmad Maulana</td>
+                        <td>Surat Keterangan Usaha</td>
+                        <td>21 Jan 2024</td>
+                        <td><span class="badge bg-warning">Menunggu</span></td>
+                      </tr>
+                      <tr>
+                        <td><code>SIPEL-A4B5C6</code></td>
+                        <td>Sari Dewi</td>
+                        <td>Surat Keterangan Domisili</td>
+                        <td>20 Jan 2024</td>
+                        <td><span class="badge bg-primary">Proses</span></td>
+                      </tr>
+                      <tr>
+                        <td><code>SIPEL-P7Q8R9</code></td>
+                        <td>Budi Santoso</td>
+                        <td>Surat Izin Keramaian</td>
+                        <td>19 Jan 2024</td>
+                        <td><span class="badge bg-success">Selesai</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Hamburger sidebar toggle
+        const sidebar = document.querySelector(".sidebar");
+        const hamburgerBtn = document.getElementById("hamburgerBtn");
+        const closeSidebarBtn = document.getElementById("closeSidebarBtn");
+
+        function updateSidebarCloseBtn() {
+          if (
+            window.innerWidth <= 991.98 &&
+            sidebar.classList.contains("show-sidebar")
+          ) {
+            closeSidebarBtn.style.display = "block";
+          } else {
+            closeSidebarBtn.style.display = "none";
+          }
+        }
+
+        hamburgerBtn.addEventListener("click", function () {
+          sidebar.classList.toggle("show-sidebar");
+          updateSidebarCloseBtn();
+        });
+
+        closeSidebarBtn.addEventListener("click", function () {
+          sidebar.classList.remove("show-sidebar");
+          updateSidebarCloseBtn();
+        });
+
+        window.addEventListener("resize", updateSidebarCloseBtn);
+
+        document.addEventListener("click", function (event) {
+          if (
+            window.innerWidth <= 991.98 &&
+            sidebar.classList.contains("show-sidebar") &&
+            !sidebar.contains(event.target) &&
+            event.target !== hamburgerBtn
+          ) {
+            sidebar.classList.remove("show-sidebar");
+            updateSidebarCloseBtn();
+          }
+        });
+
+        // Profile dropdown
+        function toggleProfileDropdown() {
+          const dropdown = document.querySelector(".profile-dropdown");
+          dropdown.classList.toggle("show");
+        }
+        window.toggleProfileDropdown = toggleProfileDropdown;
+
+        document.addEventListener("click", function (event) {
+          const dropdown = document.querySelector(".profile-dropdown");
+          const toggle = document.querySelector(".profile-dropdown-toggle");
+          if (!dropdown.contains(event.target)) {
+            dropdown.classList.remove("show");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
